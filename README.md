@@ -286,6 +286,7 @@ The rest of the tree is the upstream MeshCore source at `v1.18.0`.
   - Optional `BLE_ERASE_BONDS_ON_BOOT` macro (disabled by default).
 - Disabled SHT4x, INA226, and AHTX0 in the sensor environments to avoid I2C address conflicts.
 - Added prebuilt application and full-flash binaries under `firmware/`.
+- Removed the upstream GitHub Actions workflows, which target upstream boards and would not build this port.
 
 ---
 
