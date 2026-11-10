@@ -17,3 +17,11 @@ compile_commands.json
 .venv/
 venv/
 platformio.local.ini
+
+# Local hardware backups (may contain credentials, keys or personal data)
+backup/
+
+# Local secrets
+.env
+secrets.h
+*.bak

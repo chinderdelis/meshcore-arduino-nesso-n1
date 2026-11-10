@@ -1,5 +1,6 @@
 #include "SerialBLEInterface.h"
 #include "esp_mac.h"
+#include <esp_gap_ble_api.h>
 
 // See the following for generating UUIDs:
 // https://www.uuidgenerator.net/
@@ -9,6 +10,7 @@
 #define CHARACTERISTIC_UUID_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 
 #define ADVERT_RESTART_DELAY  1000   // millis
+#define AUTH_FAIL_RESTART_DELAY 30000 // millis
 
 void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code) {
   _pin_code = pin_code;
@@ -30,7 +32,25 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
 
   BLESecurity  sec;
   sec.setStaticPIN(pin_code);
+  sec.setRespEncryptionKey(ESP_BLE_ENC_KEY_MASK | ESP_BLE_ID_KEY_MASK);
   sec.setAuthenticationMode(ESP_LE_AUTH_REQ_SC_MITM_BOND);
+
+  BLE_DEBUG_PRINTLN("bonded devices: %d", esp_ble_get_bond_device_num());
+
+#ifdef BLE_ERASE_BONDS_ON_BOOT
+  int bond_count = esp_ble_get_bond_device_num();
+  if (bond_count > 0) {
+    esp_ble_bond_dev_t* bonds = (esp_ble_bond_dev_t*)malloc(sizeof(esp_ble_bond_dev_t) * bond_count);
+    if (bonds != NULL) {
+      esp_ble_get_bond_device_list(&bond_count, bonds);
+      for (int i = 0; i < bond_count; i++) {
+        esp_ble_remove_bond_device(bonds[i].bd_addr);
+        BLE_DEBUG_PRINTLN("removed bond %d", i);
+      }
+      free(bonds);
+    }
+  }
+#endif
 
   //BLEDevice::setPower(ESP_PWR_LVL_N8);
 
@@ -44,9 +64,11 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
   // Create a BLE Characteristic
   pTxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_TX, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
   pTxCharacteristic->setAccessPermissions(ESP_GATT_PERM_READ_ENC_MITM);
-  pTxCharacteristic->addDescriptor(new BLE2902());
+  pCCCD = new BLE2902();
+  pCCCD->setCallbacks(this);
+  pTxCharacteristic->addDescriptor(pCCCD);
 
-  BLECharacteristic * pRxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_RX, BLECharacteristic::PROPERTY_WRITE);
+  BLECharacteristic * pRxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_RX, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
   pRxCharacteristic->setAccessPermissions(ESP_GATT_PERM_WRITE_ENC_MITM);
   pRxCharacteristic->setCallbacks(this);
 
@@ -83,7 +105,7 @@ void SerialBLEInterface::onAuthenticationComplete(esp_ble_auth_cmpl_t cmpl) {
 
     //pServer->removePeerDevice(pServer->getConnId(), true);
     pServer->disconnect(pServer->getConnId());
-    adv_restart_time = millis() + ADVERT_RESTART_DELAY;
+    adv_restart_time = millis() + AUTH_FAIL_RESTART_DELAY;
   }
 }
 
@@ -104,7 +126,8 @@ void SerialBLEInterface::onMtuChanged(BLEServer* pServer, esp_ble_gatts_cb_param
 void SerialBLEInterface::onDisconnect(BLEServer* pServer) {
   BLE_DEBUG_PRINTLN("onDisconnect()");
   deviceConnected = false;
-  if (_isEnabled) {
+  _notifyEnabled = false;
+  if (_isEnabled && adv_restart_time == 0) {
     adv_restart_time = millis() + ADVERT_RESTART_DELAY;
   }
 }
@@ -126,6 +149,23 @@ void SerialBLEInterface::onWrite(BLECharacteristic* pCharacteristic, esp_ble_gat
       BLE_DEBUG_PRINTLN("ERROR: onWrite(), recv_queue is full!");
     }
   }
+}
+
+// -------- BLEDescriptorCallbacks methods
+
+void SerialBLEInterface::onWrite(BLEDescriptor* pDescriptor) {
+  // The Client Characteristic Configuration Descriptor (CCCD) controls whether
+  // the client receives notifications/indications on the TX characteristic.
+  // Until the client enables notifications we must NOT send responses, otherwise
+  // the first notify (e.g. DEVICE_INFO) is lost on iOS after a fresh pairing.
+  uint8_t* value = pDescriptor->getValue();
+  size_t len = pDescriptor->getLength();
+  _notifyEnabled = (len >= 1 && (value[0] & 0x01));
+  BLE_DEBUG_PRINTLN("onWrite(CCCD): notify=%d", (int)_notifyEnabled);
+}
+
+void SerialBLEInterface::onRead(BLEDescriptor* pDescriptor) {
+  (void)pDescriptor;
 }
 
 // ---------- public methods
@@ -186,15 +226,23 @@ size_t SerialBLEInterface::writeFrame(const uint8_t src[], size_t len) {
   return 0;
 }
 
-#define  BLE_WRITE_MIN_INTERVAL   60
+#define  BLE_WRITE_MIN_INTERVAL   30
 
 bool SerialBLEInterface::isWriteBusy() const {
   return millis() < _last_write + BLE_WRITE_MIN_INTERVAL;   // still too soon to start another write?
 }
 
 size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
+  // Only emit responses once the client is authenticated AND has enabled
+  // notifications on the TX characteristic (CCCD). On iOS, after a fresh
+  // pairing the CCCD write can arrive after the initial command; without this
+  // guard the very first notify (DEVICE_INFO) is lost, leaving the app stuck
+  // in "connecting". Responses stay queued until the client is ready.
+  bool canSend = deviceConnected && _notifyEnabled;
+
   if (send_queue_len > 0   // first, check send queue
     && millis() >= _last_write + BLE_WRITE_MIN_INTERVAL    // space the writes apart
+    && canSend
   ) {
     _last_write = millis();
     pTxCharacteristic->setValue(send_queue[0].buf, send_queue[0].len);
@@ -208,11 +256,18 @@ size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
     }
   }
 
-  Frame frame;
-  if (xQueueReceive(recv_queue, &frame, 0) == pdTRUE) {
-    memcpy(dest, frame.buf, frame.len);
-    BLE_DEBUG_PRINTLN("readBytes: sz=%d, hdr=%d", (uint32_t) frame.len, (uint32_t) dest[0]);
-    return frame.len;
+  // Do not process incoming commands until the link is authenticated AND the
+  // client is ready to receive responses. On first connect after pairing the app
+  // may send CMD_DEVICE_QUERY before onAuthenticationComplete()/CCCD fire;
+  // processing it early would drop the reply (writeFrame requires deviceConnected
+  // and the notify would be lost). Keep the frame queued.
+  if (canSend) {
+    Frame frame;
+    if (xQueueReceive(recv_queue, &frame, 0) == pdTRUE) {
+      memcpy(dest, frame.buf, frame.len);
+      BLE_DEBUG_PRINTLN("readBytes: sz=%d, hdr=%d", (uint32_t) frame.len, (uint32_t) dest[0]);
+      return frame.len;
+    }
   }
 
   if (deviceConnected != oldDeviceConnected) {
@@ -224,7 +279,9 @@ size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
       //pServer->getAdvertising()->setMinInterval(500);
       //pServer->getAdvertising()->setMaxInterval(1000);
 
-      adv_restart_time = millis() + ADVERT_RESTART_DELAY;
+      if (adv_restart_time == 0) {
+        adv_restart_time = millis() + ADVERT_RESTART_DELAY;
+      }
     } else {
       BLE_DEBUG_PRINTLN("SerialBLEInterface -> stopping advertising");
       BLE_DEBUG_PRINTLN("SerialBLEInterface -> connecting...");

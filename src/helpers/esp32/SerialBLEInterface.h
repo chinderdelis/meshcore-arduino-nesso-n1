@@ -8,11 +8,13 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 
-class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLEServerCallbacks, BLECharacteristicCallbacks {
+class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLEServerCallbacks, BLECharacteristicCallbacks, BLEDescriptorCallbacks {
   BLEServer *pServer;
   BLEService *pService;
   BLECharacteristic * pTxCharacteristic;
+  BLE2902 * pCCCD;
   bool deviceConnected;
+  bool _notifyEnabled;
   bool oldDeviceConnected;
   bool _isEnabled;
   uint16_t last_conn_id;
@@ -25,7 +27,7 @@ class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLE
     uint8_t buf[MAX_FRAME_SIZE];
   };
 
-  #define FRAME_QUEUE_SIZE  4
+  #define FRAME_QUEUE_SIZE  8
   StaticQueue_t recv_queue_state;
   uint8_t recv_queue_storage[FRAME_QUEUE_SIZE * sizeof(Frame)];
   QueueHandle_t recv_queue;
@@ -51,11 +53,17 @@ protected:
   // BLECharacteristicCallbacks methods
   void onWrite(BLECharacteristic* pCharacteristic, esp_ble_gatts_cb_param_t* param) override;
 
+  // BLEDescriptorCallbacks methods
+  void onWrite(BLEDescriptor* pDescriptor) override;
+  void onRead(BLEDescriptor* pDescriptor) override;
+
 public:
   SerialBLEInterface() {
     pServer = NULL;
     pService = NULL;
+    pCCCD = NULL;
     deviceConnected = false;
+    _notifyEnabled = false;
     oldDeviceConnected = false;
     adv_restart_time = 0;
     _isEnabled = false;

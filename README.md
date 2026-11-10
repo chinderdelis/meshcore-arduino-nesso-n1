@@ -1,129 +1,307 @@
-## About MeshCore
+# MeshCore for Arduino Nesso N1
 
-MeshCore is a lightweight, portable C++ library that enables multi-hop packet routing for embedded projects using LoRa and other packet radios. It is designed for developers who want to create resilient, decentralized communication networks that work without the internet.
+![Arduino Nesso N1](docs/images/nesso-n1.svg)
 
-## 🔍 What is MeshCore?
+An unofficial community port of **[MeshCore](https://github.com/meshcore-dev/MeshCore) v1.18.0** to the **Arduino Nesso N1** (ESP32-C6 + SX1262).
 
-MeshCore now supports a range of LoRa devices, allowing for easy flashing without the need to compile firmware manually. Users can flash a pre-built binary using tools like Adafruit ESPTool and interact with the network through a serial console.
-MeshCore provides the ability to create wireless mesh networks, similar to Meshtastic and Reticulum but with a focus on lightweight multi-hop packet routing for embedded projects. Unlike Meshtastic, which is tailored for casual LoRa communication, or Reticulum, which offers advanced networking, MeshCore balances simplicity with scalability, making it ideal for custom embedded solutions, where devices (nodes) can communicate over long distances by relaying messages through intermediate nodes. This is especially useful in off-grid, emergency, or tactical situations where traditional communication infrastructure is unavailable.
+This repository contains the board definition, the Nesso N1 hardware variant (display, I2C GPIO expander, buttons, buzzer, battery/charger), the PlatformIO environments, and prebuilt full-flash binaries.
 
-## ⚡ Key Features
+> **Base version:** MeshCore `companion-v1.18.0` / `repeater-v1.18.0` / `room-server-v1.18.0`
+> **Upstream commit:** `81dbae592ffad40b4212bc0b37e82b38da08f4bc` (2026-10-15)
+> **Firmware version reported by the device:** `v1.18.0`
 
-* Multi-Hop Packet Routing
-  * Devices can forward messages across multiple nodes, extending range beyond a single radio's reach.
-  * Supports up to a configurable number of hops to balance network efficiency and prevent excessive traffic.
-  * Nodes use fixed roles where "Companion" nodes are not repeating messages at all to prevent adverse routing paths from being used.
-* Supports LoRa Radios – Works with Heltec, RAK Wireless, and other LoRa-based hardware.
-* Decentralized & Resilient – No central server or internet required; the network is self-healing.
-* Low Power Consumption – Ideal for battery-powered or solar-powered devices.
-* Simple to Deploy – Pre-built example applications make it easy to get started.
+---
 
-## 🎯 What Can You Use MeshCore For?
+## Status
 
-* Off-Grid Communication: Stay connected even in remote areas.
-* Emergency Response & Disaster Recovery: Set up instant networks where infrastructure is down.
-* Outdoor Activities: Hiking, camping, and adventure racing communication.
-* Tactical & Security Applications: Military, law enforcement, and private security use cases.
-* IoT & Sensor Networks: Collect data from remote sensors and relay it back to a central location.
+This release is **complete** and has been tested on physical Arduino Nesso N1 hardware.
 
-## 🚀 How to Get Started
+| Feature | Status |
+| --- | --- |
+| LoRa radio (SX1262) RX / TX | Tested |
+| ST7789 240x135 display | Tested |
+| KEY1 / KEY2 buttons | Tested |
+| Buzzer | Tested |
+| Battery gauge (BQ27220) | Tested |
+| Charger (AW32001E) | Tested |
+| USB CDC companion | Tested |
+| BLE companion | Tested (see the iOS note below) |
+| Wi-Fi companion | Tested |
+| External I2C sensors (Grove / Qwiic) | Tested |
+| Touchscreen input | Not used by MeshCore (button-driven UI) |
+| Onboard BMI270 IMU | Not exposed by the MeshCore sensor framework |
 
-- Watch the [MeshCore QuickStart Playlist](https://www.youtube.com/watch?v=iaFltojJrAc&list=PLshzThxhw4O4WU_iZo3NmNZOv6KMrUuF9) by The Comms Channel
-- Watch the [MeshCore Technical Presentation](https://www.youtube.com/watch?v=OwmkVkZQTf4) by Liam Cottle.
-- Read through our [Frequently Asked Questions](./docs/faq.md) and [Documentation](https://docs.meshcore.io).
-- Flash the MeshCore firmware on a supported device.
-- Connect with a supported client.
+### iOS first-pairing note
 
-For developers:
+On iOS the **first** BLE pairing can show a red *"cannot retrieve device info"* error and stay on the *"connecting"* screen, even though the device is actually connected. This is a known MeshCore/iOS quirk.
 
-- Install [PlatformIO](https://docs.platformio.org) in [Visual Studio Code](https://code.visualstudio.com).
-- Clone and open the MeshCore repository in Visual Studio Code.
-- For the LilyGO T3 STM32, see the [board build and flashing guide](./variants/lilygo_t3_stm32/README.md).
-- See the example applications you can modify and run:
-  - [Companion Radio](./examples/companion_radio) - For use with an external chat app, over BLE, USB or Wi-Fi.
-  - [KISS Modem](./examples/kiss_modem) - Serial KISS protocol bridge for host applications. ([protocol docs](./docs/kiss_modem_protocol.md))
-  - [Simple Repeater](./examples/simple_repeater) - Extends network coverage by relaying messages.
-  - [Simple Room Server](./examples/simple_room_server) - A simple BBS server for shared Posts.
-  - [Simple Secure Chat](./examples/simple_secure_chat) - Secure terminal based text communication between devices.
-  - [Simple Sensor](./examples/simple_sensor) - Remote sensor node with telemetry and alerting.
+**Workaround:** disconnect the device in the app (or in iOS Bluetooth settings) and reconnect. The second connection completes normally and the first-setup screen appears.
 
-The Simple Secure Chat example can be interacted with through the Serial Monitor in Visual Studio Code, or with a Serial USB Terminal on Android.
+The firmware includes an authentication + CCCD notification gating mitigation, but the disconnect/reconnect workaround is still the reliable fix if you hit the issue.
 
-## ⚡️ MeshCore Flasher
+---
 
-We have prebuilt firmware ready to flash on supported devices.
+## Hardware
 
-- Launch https://meshcore.io/flasher
-- Select a supported device
-- Flash one of the firmware types:
-  - Companion, Repeater or Room Server
-- Once flashing is complete, you can connect with one of the MeshCore clients below.
+The Arduino Nesso N1 is a compact ESP32-C6 board made by Arduino with M5Stack.
 
-## 📱 MeshCore Clients
+| Component | Details |
+| --- | --- |
+| MCU | ESP32-C6, 16 MB flash, 320 KB RAM |
+| Radio | SX1262 LoRa transceiver |
+| Display | ST7789, 240x135, 1.14" (touch controller not used) |
+| I2C | SDA = GPIO10, SCL = GPIO8 |
+| GPIO expander | PI4IOE5V6408 at `0x43` (E0) and `0x44` (E1) |
+| Battery gauge | BQ27220 at `0x55` |
+| Charger | AW32001E at `0x49` |
+| Buzzer | GPIO11 |
+| Buttons | KEY1 / KEY2 via the expander at `0x43` |
+| Grove / Qwiic / HAT | Grove power enable via the expander at `0x44` |
+| USB | USB-C, native USB CDC |
 
-**Companion Firmware**
+### LoRa defaults
 
-The companion firmware can be connected to via BLE, USB or Wi-Fi depending on the firmware type you flashed.
+| Setting | Value |
+| --- | --- |
+| Frequency | 910.525 MHz |
+| Bandwidth | 62.5 kHz |
+| Spreading factor | SF7 |
+| Coding rate | 5 |
+| TX power | 22 dBm |
 
-- Web: https://app.meshcore.nz
-- Android: https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android
-- iOS: https://apps.apple.com/us/app/meshcore/id6742354151?platform=iphone
-- NodeJS: https://github.com/liamcottle/meshcore.js
-- Python: https://github.com/fdlamotte/meshcore-cli
+> Set the frequency and TX power allowed in your country before transmitting. These defaults can be changed from the MeshCore client or by editing `variants/arduino_nesso_n1/platformio.ini`.
 
-**Repeater and Room Server Firmware**
+### Pinout used by the port
 
-The repeater and room server firmware can be set up via USB in the web config tool.
-
-- https://config.meshcore.io
-
-They can also be managed via LoRa in the mobile app by using the Remote Management feature.
-
-## 🛠 Hardware Compatibility
-
-MeshCore is designed for devices listed in the [MeshCore Flasher](https://meshcore.io/flasher)
-
-## 📜 License
-
-MeshCore is open-source software released under the MIT License. You are free to use, modify, and distribute it for personal and commercial projects.
-
-## Contributing
-
-Please submit PR's using 'dev' as the base branch!
-For minor changes just submit your PR and we'll try to review it, but for anything more 'impactful' please open an Issue first and start a discussion. It is better to sound out what it is you want to achieve first, and try to come to a consensus on what the best approach is, especially when it impacts the structure or architecture of this codebase.
-
-Here are some general principles you should try to adhere to:
-* Keep it simple. Please, don't think like a high-level lang programmer. Think embedded, and keep code concise, without any unnecessary layers.
-* No dynamic memory allocation, except during setup/begin functions.
-* Use the same brace and indenting style that's in the core source modules. (A .clang-format is probably going to be added soon, but please do NOT retroactively re-format existing code. This just creates unnecessary diffs that make finding problems harder)
-
-Help us prioritize! Please react with thumbs-up to issues/PRs you care about most. We look at reaction counts when planning work.
-
-### Running unit tests
-
-To run unit tests, run the following command:
-
-```bash
-pio test --environment native --verbose
+```
+LoRa SX1262:  SCK=20  MISO=22  MOSI=21  NSS=23  DIO1=15  BUSY=19  RESET=NC
+LCD:          CS=17   DC=16    backlight/reset via expander
+I2C:          SDA=10  SCL=8
+Buzzer:       GPIO11
 ```
 
-## Road-Map / To-Do
+---
 
-There are a number of fairly major features in the pipeline, with no particular time-frames attached yet. In very rough chronological order:
-- [X] Companion radio: UI redesign
-- [X] Repeater + Room Server: add ACL's (like Sensor Node has)
-- [X] Standardise Bridge mode for repeaters
-- [ ] Repeater/Bridge: Standardise the Transport Codes for zoning/filtering
-- [X] Core + Repeater: enhanced zero-hop neighbour discovery
-- [ ] Core: round-trip manual path support
-- [ ] Companion + Apps: support for multiple sub-meshes (and 'off-grid' client repeat mode)
-- [ ] Core + Apps: support for LZW message compression
-- [ ] Core: dynamic CR (Coding Rate) for weak vs strong hops
-- [ ] Core: new framework for hosting multiple virtual nodes on one physical device
-- [ ] V2 protocol spec: discussion and consensus around V2 packet protocol, including path hashes, new encryption specs, etc
+## Firmware variants
 
-## 📞 Get Support
+| PlatformIO environment | Role | Interfaces | Full-flash binary |
+| --- | --- | --- | --- |
+| `Nesso_N1_companion_radio_ble` | Companion (recommended for the mobile app) | BLE + Wi-Fi | [`firmware/Nesso_N1_companion_radio_ble/firmware-merged.bin`](firmware/Nesso_N1_companion_radio_ble/firmware-merged.bin) |
+| `Nesso_N1_companion_radio_usb` | Companion over USB | USB CDC | [`firmware/Nesso_N1_companion_radio_usb/firmware-merged.bin`](firmware/Nesso_N1_companion_radio_usb/firmware-merged.bin) |
+| `Nesso_N1_repeater` | Repeater | LoRa | [`firmware/Nesso_N1_repeater/firmware-merged.bin`](firmware/Nesso_N1_repeater/firmware-merged.bin) |
+| `Nesso_N1_room_server` | Room server | LoRa | [`firmware/Nesso_N1_room_server/firmware-merged.bin`](firmware/Nesso_N1_room_server/firmware-merged.bin) |
+| `Nesso_N1_kiss_modem` | KISS modem | USB CDC | [`firmware/Nesso_N1_kiss_modem/firmware-merged.bin`](firmware/Nesso_N1_kiss_modem/firmware-merged.bin) |
+| `Nesso_N1_sensor` | Sensor node | LoRa | [`firmware/Nesso_N1_sensor/firmware-merged.bin`](firmware/Nesso_N1_sensor/firmware-merged.bin) |
 
-- Report bugs and request features on the [GitHub Issues](https://github.com/meshcore-dev/meshcore/issues) page.
-- Find additional guides and components on [my site](https://buymeacoffee.com/ripplebiz).
-- Join [MeshCore Discord](https://meshcore.gg) to chat with the developers and get help from the community.
+The same binaries are also attached to the **[v1.18.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.18.0)**.
+
+Each `firmware/<env>/` directory contains:
+
+- `firmware-merged.bin` — complete 16 MB flash image, flash at `0x0` (recommended, works from stock/Meshtastic).
+- `firmware.bin` — application-only image, flash at `0x10000` (for updates when MeshCore is already installed).
+
+### Default credentials
+
+| Firmware | Credential | Default |
+| --- | --- | --- |
+| BLE companion | BLE PIN | `123456` (fixed) |
+| Repeater | Admin password | `password` |
+| Room server | Admin password | `password` |
+| Room server | Room password | `hello` |
+
+> Change the default admin/room passwords before deploying a repeater or room server.
+
+---
+
+## Flashing
+
+You need Python and [esptool](https://github.com/espressif/esptool). The Nesso N1 uses the ESP32-C6.
+
+### 1. Full flash (recommended)
+
+Use this when the board is running stock firmware, Meshtastic, or any other firmware:
+
+```bash
+esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
+  write_flash 0x0 firmware-merged.bin
+```
+
+On esptool v5 the command is the same, but the executable is usually `esptool`:
+
+```bash
+esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
+  write_flash 0x0 firmware-merged.bin
+```
+
+### 2. Application-only update
+
+Use this only if MeshCore is already installed on the board:
+
+```bash
+esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
+  write_flash 0x10000 firmware.bin
+```
+
+### Serial port / download mode quirk
+
+The ESP32-C6 on the Nesso N1 can remain in download mode (`boot:0x4`) and the `/dev/ttyACM0` port may not appear. If flashing fails:
+
+1. Unplug the USB-C cable.
+2. Plug it back in **without holding any button**.
+3. Retry the flash command.
+
+If the board is still stuck in download mode, reset it with:
+
+```bash
+esptool --port /dev/ttyACM0 --after hard_reset chip_id
+```
+
+or:
+
+```bash
+esptool --port /dev/ttyACM0 run
+```
+
+On Linux, make sure your user is in the `dialout` group.
+
+### Keep a backup
+
+Before flashing, make a full 16 MB backup of the original firmware:
+
+```bash
+esptool --port /dev/ttyACM0 read_flash 0x0 0x1000000 nesso_full_16MB.bin
+```
+
+The backup may contain Wi-Fi credentials and radio keys. **Do not commit it to a public repository.** This repository's `.gitignore` excludes the local `backup/` directory for that reason.
+
+---
+
+## Building from source
+
+### Requirements
+
+- [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/) (`pio`)
+- The `pioarduino` ESP32 platform used by this port: `53.03.13-1`
+- The RISC-V toolchain pinned below
+
+If the RISC-V toolchain fails to install or link, pin it manually:
+
+```bash
+pio pkg install -g -t "toolchain-riscv32-esp@13.2.0+20240530" --force
+```
+
+### Build an environment
+
+```bash
+pio run -e Nesso_N1_companion_radio_ble
+```
+
+Available environments:
+
+```text
+Nesso_N1_companion_radio_ble
+Nesso_N1_companion_radio_usb
+Nesso_N1_repeater
+Nesso_N1_room_server
+Nesso_N1_kiss_modem
+Nesso_N1_sensor
+```
+
+### Build the full-flash image
+
+```bash
+pio run -e Nesso_N1_companion_radio_ble -t mergebin
+```
+
+The merged image is written to:
+
+```text
+.pio/build/Nesso_N1_companion_radio_ble/firmware-merged.bin
+```
+
+The prebuilt binaries in `firmware/` were produced this way.
+
+### Upload directly
+
+```bash
+pio run -e Nesso_N1_companion_radio_ble -t upload
+```
+
+---
+
+## Sensors and I2C conflicts
+
+The Nesso N1 uses the I2C bus for several onboard devices, and some addresses collide with common sensor defaults. The port disables the conflicting sensor drivers in all sensor-enabled environments:
+
+| Driver | Default address | Conflict | Resolution |
+| --- | --- | --- | --- |
+| SHT4x | `0x44` | GPIO expander E1 at `0x44` | Disabled (`-UENV_INCLUDE_SHT4X`) |
+| INA226 | `0x44` | GPIO expander E1 at `0x44` | Disabled (`-UENV_INCLUDE_INA226`) |
+| AHTX0 | `0x38` | Touch controller at `0x38` | Disabled (`-UENV_INCLUDE_AHTX0`) |
+
+The remaining external sensor drivers are enabled: BME280, BMP280, SHTC3, LPS22HB, INA3221, INA219, INA260, MLX90614, VL53L0X, BME680, and BMP085. GPS is disabled (`ENV_INCLUDE_GPS=0`).
+
+> The onboard BMI270 IMU is not part of MeshCore's environment sensor framework.
+
+---
+
+## Buttons, display, and power
+
+- **KEY1** is the MeshCore user button (short/long press, multi-click).
+- **KEY2** is initialised but not assigned a MeshCore action.
+- The display is driven by LovyanGFX (`ST7789`, 240x135). Backlight and reset are controlled through the I2C expander.
+- The touchscreen controller is not used; the MeshCore UI is button-driven.
+- Battery voltage is read from the BQ27220 fuel gauge; the AW32001E charger is configured at boot.
+- `powerOff()` puts the board into its lowest-power off state through the expander.
+
+---
+
+## Repository layout
+
+```text
+boards/arduino_nesso_n1.json          Board definition for PlatformIO
+variants/arduino_nesso_n1/
+  platformio.ini                      Nesso N1 environments
+  target.cpp / target.h               Radio, RTC, sensor and display wiring
+  NessoN1Board.cpp / .h               Board init, charger, battery, power
+  NessoDisplay.cpp / .h               ST7789 display via LovyanGFX
+  NessoExpander.cpp / .h              PI4IOE5V6408 expander and buttons
+firmware/<env>/                       Prebuilt application and merged images
+docs/images/nesso-n1.svg              Nesso N1 image (courtesy of Arduino)
+```
+
+The rest of the tree is the upstream MeshCore source at `v1.18.0`.
+
+### Changes from upstream
+
+- Added `boards/arduino_nesso_n1.json` and the `variants/arduino_nesso_n1/` hardware variant.
+- Added six PlatformIO environments (BLE companion, USB companion, repeater, room server, KISS modem, sensor).
+- Added `BLE_PIN_FIXED` support in `examples/companion_radio/main.cpp` so the BLE PIN stays at `123456`.
+- BLE improvements in `SerialBLEInterface`:
+  - `PROPERTY_WRITE_NR` on the RX characteristic.
+  - Notification (CCCD) and authentication gating so responses are queued until the client is ready.
+  - Frame queue increased from 4 to 8.
+  - Minimum write interval reduced from 60 ms to 30 ms.
+  - Longer advertising restart delay after an authentication failure.
+  - Optional `BLE_ERASE_BONDS_ON_BOOT` macro (disabled by default).
+- Disabled SHT4x, INA226, and AHTX0 in the sensor environments to avoid I2C address conflicts.
+- Added prebuilt application and full-flash binaries under `firmware/`.
+
+---
+
+## Credits
+
+- **MeshCore** by Scott Powell / [rippleradios.com](https://rippleradios.com) and contributors — MIT License.
+- **Arduino Nesso N1** hardware by [Arduino](https://www.arduino.cc) / M5Stack.
+- **LovyanGFX**, **RadioLib**, and the upstream MeshCore dependencies.
+- Nesso N1 port by [chinderdelis](https://github.com/chinderdelis).
+
+This is an unofficial community port. It is not affiliated with or endorsed by Arduino or the MeshCore project.
+
+---
+
+## License
+
+This project follows the upstream MeshCore license: **MIT**. See [`license.txt`](license.txt).
+
+LoRa regulations vary by country. You are responsible for using a legal frequency, bandwidth, and transmit power.
