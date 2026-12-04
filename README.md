@@ -99,7 +99,7 @@ Buzzer:       GPIO11
 | `Nesso_N1_kiss_modem` | KISS modem | USB CDC | [`firmware/Nesso_N1_kiss_modem/firmware-merged.bin`](firmware/Nesso_N1_kiss_modem/firmware-merged.bin) |
 | `Nesso_N1_sensor` | Sensor node | LoRa | [`firmware/Nesso_N1_sensor/firmware-merged.bin`](firmware/Nesso_N1_sensor/firmware-merged.bin) |
 
-The same binaries are also attached to the **[v1.19.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.19.0)**.
+The same binaries are also attached to the **[v1.19.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.19.0)** as `<env>-app.bin` (application-only, `0x10000`) and `<env>-merged.bin` (full flash, `0x0`).
 
 Each `firmware/<env>/` directory contains:
 
