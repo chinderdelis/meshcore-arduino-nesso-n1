@@ -6,6 +6,10 @@ An unofficial community port of **[MeshCore](https://github.com/meshcore-dev/Mes
 
 This repository contains the board definition, the Nesso N1 hardware variant (display, I2C GPIO expander, buttons, buzzer, battery/charger), the PlatformIO environments, and prebuilt full-flash binaries.
 
+> **Flash the firmware in your browser:** **[https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/)**
+>
+> No installation required. Use **Full flash** for a first install or recovery, and **Update** to keep settings and BLE pairing.
+
 > **Base version:** MeshCore `companion-v1.19.0` / `repeater-v1.19.0` / `room-server-v1.19.0`
 > **Upstream commit:** `a2921870` (2026-12-03)
 > **Firmware version reported by the device:** `v1.19.0`
@@ -119,9 +123,11 @@ Each `firmware/<env>/` directory contains:
 
 You need Python and [esptool](https://github.com/espressif/esptool). The Nesso N1 uses the ESP32-C6.
 
-### Browser installer
+### Browser installer (recommended)
 
-A self-contained static web flasher is in [`webflasher/`](webflasher/). It exposes the six roles and uses esp-web-tools; it needs no backend and can be deployed to Cloudflare Pages. See [`webflasher/README.md`](webflasher/README.md).
+**Open the web flasher: [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/)**
+
+The self-contained static web flasher exposes the six roles and uses esp-web-tools. It needs no backend. The source is in [`webflasher/`](webflasher/), with details in [`webflasher/README.md`](webflasher/README.md).
 
 ### 1. Full flash (first install or recovery)
 
@@ -149,6 +155,8 @@ esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
 ```
 
 The web flasher's **Update mode** uses this same offset. Keeping the BLE bond also avoids the iOS first-pairing timeout on every update.
+
+> **Web flasher:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/) — choose **Full flash** for a first install or recovery, and **Update** for app-only updates that keep settings and the BLE bond.
 
 ### Serial port / download mode quirk
 
@@ -315,3 +323,9 @@ This is an unofficial community port. It is not affiliated with or endorsed by A
 This project follows the upstream MeshCore license: **MIT**. See [`license.txt`](license.txt).
 
 LoRa regulations vary by country. You are responsible for using a legal frequency, bandwidth, and transmit power.
+
+---
+
+## Italiano (breve)
+
+Port non ufficiale di MeshCore v1.19.0 per Arduino Nesso N1. **Flasher web:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/). Usa **Full flash** per la prima installazione o il ripristino; **Update** per aggiornare mantenendo impostazioni e pairing BLE. Dopo un full flash, dimentica il vecchio `MeshCore-anto` dal telefono e riassocialo. Il PIN BLE è `123456`. La frequenza predefinita è 910.525 MHz: verifica che sia legale nel tuo paese.
