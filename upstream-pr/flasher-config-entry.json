@@ -1,0 +1,60 @@
+{
+  "maker": {
+    "arduino": {
+      "name": "Arduino"
+    }
+  },
+  "device": {
+    "maker": "arduino",
+    "name": "Arduino Nesso N1",
+    "icon": "/img/lora.svg",
+    "type": "esp32",
+    "tooltip": "<img class='device' src='/img/nesso_n1.svg'>",
+    "firmware": [
+      {
+        "class": "community",
+        "role": "companionBle",
+        "github": {
+          "type": "companion",
+          "files": {
+            "flash-wipe": "Nesso_N1_companion_radio_ble.*?-merged\\.bin",
+            "flash-update": "Nesso_N1_companion_radio_ble.*?-[a-f0-9]{7}\\.bin"
+          }
+        }
+      },
+      {
+        "class": "community",
+        "role": "companionUsb",
+        "github": {
+          "type": "companion",
+          "files": {
+            "flash-wipe": "Nesso_N1_companion_radio_usb.*?-merged\\.bin",
+            "flash-update": "Nesso_N1_companion_radio_usb.*?-[a-f0-9]{7}\\.bin"
+          }
+        }
+      },
+      {
+        "class": "community",
+        "role": "repeater",
+        "github": {
+          "type": "repeater",
+          "files": {
+            "flash-wipe": "Nesso_N1_[rR]epeater.*?-merged\\.bin",
+            "flash-update": "Nesso_N1_[rR]epeater.*?-[a-f0-9]{7}\\.bin"
+          }
+        }
+      },
+      {
+        "class": "community",
+        "role": "roomServer",
+        "github": {
+          "type": "room-server",
+          "files": {
+            "flash-wipe": "Nesso_N1_room_server.*?-merged\\.bin",
+            "flash-update": "Nesso_N1_room_server.*?-[a-f0-9]{7}\\.bin"
+          }
+        }
+      }
+    ]
+  }
+}

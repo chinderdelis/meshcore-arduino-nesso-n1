@@ -2,13 +2,13 @@
 
 ![Arduino Nesso N1](docs/images/nesso-n1.svg)
 
-An unofficial community port of **[MeshCore](https://github.com/meshcore-dev/MeshCore) v1.18.0** to the **Arduino Nesso N1** (ESP32-C6 + SX1262).
+An unofficial community port of **[MeshCore](https://github.com/meshcore-dev/MeshCore) v1.19.0** to the **Arduino Nesso N1** (ESP32-C6 + SX1262).
 
 This repository contains the board definition, the Nesso N1 hardware variant (display, I2C GPIO expander, buttons, buzzer, battery/charger), the PlatformIO environments, and prebuilt full-flash binaries.
 
-> **Base version:** MeshCore `companion-v1.18.0` / `repeater-v1.18.0` / `room-server-v1.18.0`
-> **Upstream commit:** `81dbae592ffad40b4212bc0b37e82b38da08f4bc` (2026-10-15)
-> **Firmware version reported by the device:** `v1.18.0`
+> **Base version:** MeshCore `companion-v1.19.0` / `repeater-v1.19.0` / `room-server-v1.19.0`
+> **Upstream commit:** `a2921870` (2026-12-03)
+> **Firmware version reported by the device:** `v1.19.0`
 
 ---
 
@@ -33,11 +33,13 @@ This release is **complete** and has been tested on physical Arduino Nesso N1 ha
 
 ### iOS first-pairing note
 
-On iOS the **first** BLE pairing can show a red *"cannot retrieve device info"* error and stay on the *"connecting"* screen, even though the device is actually connected. This is a known MeshCore/iOS quirk.
+On iOS the **first** BLE pairing can show a red *"cannot retrieve device info"* or timeout error, or a *"fail to restore nodes"* error, and stay on the *"connecting"* screen even though the device is actually connected. This is a known MeshCore/iOS quirk; Android is not affected.
 
-**Workaround:** disconnect the device in the app (or in iOS Bluetooth settings) and reconnect. The second connection completes normally and the first-setup screen appears.
+**Workaround:** close and reopen the app, or in iOS Bluetooth settings choose **Forget This Device** for the Nesso N1 (an old pairing must be removed before re-pairing) and connect again. The second connection works. The guided first-setup screen may not start after reconnecting; in that case configure the device manually.
 
-The firmware includes an authentication + CCCD notification gating mitigation, but the disconnect/reconnect workaround is still the reliable fix if you hit the issue.
+The firmware includes an authentication + CCCD notification gating mitigation, but the forget/reconnect workaround is still the reliable fix if you hit the issue.
+
+The Nesso companion BLE advertises a stable random static address derived from the factory MAC (the name stays `MeshCore-anto`) instead of the public address. This stops phones from retrying a stale bond after the device NVS has been erased. After a full flash, forget the old `MeshCore-anto` entry in the phone Bluetooth settings and in the app before pairing again; app-only updates keep the bond.
 
 ---
 
@@ -93,12 +95,12 @@ Buzzer:       GPIO11
 | `Nesso_N1_kiss_modem` | KISS modem | USB CDC | [`firmware/Nesso_N1_kiss_modem/firmware-merged.bin`](firmware/Nesso_N1_kiss_modem/firmware-merged.bin) |
 | `Nesso_N1_sensor` | Sensor node | LoRa | [`firmware/Nesso_N1_sensor/firmware-merged.bin`](firmware/Nesso_N1_sensor/firmware-merged.bin) |
 
-The same binaries are also attached to the **[v1.18.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.18.0)**.
+The same binaries are also attached to the **[v1.19.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.19.0)**.
 
 Each `firmware/<env>/` directory contains:
 
-- `firmware-merged.bin` — complete 16 MB flash image, flash at `0x0` (recommended, works from stock/Meshtastic).
-- `firmware.bin` — application-only image, flash at `0x10000` (for updates when MeshCore is already installed).
+- `firmware-merged.bin` — complete flash image, flash at `0x0` (first install or recovery; works from stock/Meshtastic, but erases NVS).
+- `firmware.bin` — application-only image, flash at `0x10000` (recommended for updates; keeps settings and BLE pairing).
 
 ### Default credentials
 
@@ -117,9 +119,13 @@ Each `firmware/<env>/` directory contains:
 
 You need Python and [esptool](https://github.com/espressif/esptool). The Nesso N1 uses the ESP32-C6.
 
-### 1. Full flash (recommended)
+### Browser installer
 
-Use this when the board is running stock firmware, Meshtastic, or any other firmware:
+A self-contained static web flasher is in [`webflasher/`](webflasher/). It exposes the six roles and uses esp-web-tools; it needs no backend and can be deployed to Cloudflare Pages. See [`webflasher/README.md`](webflasher/README.md).
+
+### 1. Full flash (first install or recovery)
+
+Use this when the board is running stock firmware, Meshtastic, or any other firmware, or to recover a board. The merged image also contains a blank NVS region, so this erases settings and BLE bonds; you must pair the device again afterwards. Forget the old `MeshCore-anto` entry on the phone before re-pairing.
 
 ```bash
 esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
@@ -133,14 +139,16 @@ esptool --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
   write_flash 0x0 firmware-merged.bin
 ```
 
-### 2. Application-only update
+### 2. Application-only update (recommended for upgrades)
 
-Use this only if MeshCore is already installed on the board:
+Use this when MeshCore is already installed. It writes only the application and keeps NVS, so Wi-Fi/radio settings and the BLE pairing survive:
 
 ```bash
 esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
   write_flash 0x10000 firmware.bin
 ```
+
+The web flasher's **Update mode** uses this same offset. Keeping the BLE bond also avoids the iOS first-pairing timeout on every update.
 
 ### Serial port / download mode quirk
 
@@ -221,6 +229,8 @@ The merged image is written to:
 
 The prebuilt binaries in `firmware/` were produced this way.
 
+> The board definition sets `flash_mode = dio`. The Nesso N1 boot-loops with QIO images, so do not override this to QIO.
+
 ### Upload directly
 
 ```bash
@@ -270,7 +280,7 @@ firmware/<env>/                       Prebuilt application and merged images
 docs/images/nesso-n1.svg              Nesso N1 image (courtesy of Arduino)
 ```
 
-The rest of the tree is the upstream MeshCore source at `v1.18.0`.
+The rest of the tree is the upstream MeshCore source at `v1.19.0`.
 
 ### Changes from upstream
 
@@ -282,7 +292,7 @@ The rest of the tree is the upstream MeshCore source at `v1.18.0`.
   - Notification (CCCD) and authentication gating so responses are queued until the client is ready.
   - Frame queue increased from 4 to 8.
   - Minimum write interval reduced from 60 ms to 30 ms.
-  - Longer advertising restart delay after an authentication failure.
+  - Advertising restart delay after an authentication failure reduced to 1 s.
   - Optional `BLE_ERASE_BONDS_ON_BOOT` macro (disabled by default).
 - Disabled SHT4x, INA226, and AHTX0 in the sensor environments to avoid I2C address conflicts.
 - Added prebuilt application and full-flash binaries under `firmware/`.

@@ -1,0 +1,13 @@
+{
+  "name": "MeshCore Companion BLE - Arduino Nesso N1",
+  "version": "1.19.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        { "path": "firmware/Nesso_N1_companion_radio_ble-merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

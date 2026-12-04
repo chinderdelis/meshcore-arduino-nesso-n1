@@ -1,0 +1,1154 @@
+diff --git a/boards/arduino_nesso_n1.json b/boards/arduino_nesso_n1.json
+new file mode 100644
+index 00000000..3aebdfb5
+--- /dev/null
++++ b/boards/arduino_nesso_n1.json
+@@ -0,0 +1,33 @@
++{
++  "build": {
++    "core": "esp32",
++    "f_cpu": "160000000L",
++    "f_flash": "80000000L",
++    "flash_mode": "dio",
++    "mcu": "esp32c6",
++    "variant": "esp32c6"
++  },
++  "connectivity": [
++    "wifi",
++    "bluetooth",
++    "zigbee",
++    "thread"
++  ],
++  "debug": {
++    "openocd_target": "esp32c6.cfg"
++  },
++  "frameworks": [
++    "arduino",
++    "espidf"
++  ],
++  "name": "Arduino Nesso N1",
++  "upload": {
++    "flash_size": "16MB",
++    "maximum_ram_size": 327680,
++    "maximum_size": 16777216,
++    "require_upload_port": true,
++    "speed": 460800
++  },
++  "url": "https://docs.arduino.cc/hardware/nesso-n1",
++  "vendor": "Arduino"
++}
+diff --git a/docs/images/nesso-n1.svg b/docs/images/nesso-n1.svg
+new file mode 100644
+index 00000000..46089fcf
+--- /dev/null
++++ b/docs/images/nesso-n1.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="189" height="145" fill="none" viewBox="0 0 189 145"><path fill="#465156" d="M141.773 4.57a8.05 8.05 0 0 1 8.051 8.051v111.076a4.1 4.1 0 0 1-1.083 2.773l-4.632 5.03a4.1 4.1 0 0 1-3.011 1.32h-13.629a8.05 8.05 0 0 1-8.051-8.051V12.621a8.05 8.05 0 0 1 8.051-8.051z"/><path fill="#374146" d="M141.833 129.507a.39.39 0 0 1-.39.39h-11.695a.39.39 0 0 1-.389-.39v-1.949h12.474zm0-4.288a1.169 1.169 0 1 1 0 2.339h-12.474a1.17 1.17 0 0 1 0-2.339z"/><path fill="#fff" fill-rule="evenodd" d="M127.911 7.7h13.42c3.076 0 5.592 2.517 5.592 5.593v102.333c0 3.076-2.523 5.592-5.592 5.592h-13.42c-3.069 0-5.592-2.523-5.592-5.592V13.293c0-3.07 2.516-5.592 5.592-5.592" clip-rule="evenodd"/><path fill="#008184" d="m131.56 12.59 6.29 1.975v1.752l-6.29 2.003v-1.655l1.287-.348v-1.81l-1.287-.32zm4.8 2.788-2.303-.57v1.19zM137.85 19.316v2.535c0 1.742-.89 2.4-2.1 2.4-.861 0-1.519-.348-1.887-1.035l-2.303 1.229v-1.839l1.993-.948v-.784h-1.993v-1.558zm-2.11 3.28c.562 0 .843-.203.843-.929v-.793h-1.781v.823c0 .542.242.9.938.9M137.85 25.51v2.06c0 2.352-1.113 3.136-3.087 3.136-1.49 0-3.203-.455-3.203-3.126v-2.07zm-1.267 1.557h-3.736v.59c0 1.287.784 1.385 1.848 1.385 1.229 0 1.888-.127 1.888-1.52zM137.85 35.311v1.5h-4.132c-1.858 0-2.255-1.423-2.255-2.535 0-1.074.358-2.449 2.265-2.449h4.122v1.559h-3.832c-1.045 0-1.287.367-1.287.957 0 .707.319.968 1.277.968zM132.847 38.204v1.626h3.716v-1.626h1.287v4.82h-1.287v-1.636h-3.716v1.636h-1.287v-4.82zM131.56 45.78v-1.47h6.29v1.693l-3.774 2.042h3.774v1.452h-6.29V47.92l4.026-2.148zM134.705 55.864c-1.819 0-3.242-.667-3.242-2.69 0-1.81 1.094-2.642 3.174-2.642 1.897 0 3.301.726 3.301 2.632 0 1.79-.833 2.7-3.233 2.7m0-1.655c1.539 0 1.965-.126 1.965-1.045 0-.832-.494-.977-2.033-.977-1.267 0-1.906.087-1.906.987 0 .91.522 1.035 1.974 1.035M137.113 56.912c.768 0 1.389.61 1.389 1.349 0 .756-.621 1.366-1.389 1.366-.807 0-1.383-.61-1.383-1.366 0-.74.621-1.349 1.383-1.349m0 2.46c.604 0 1.157-.45 1.157-1.111 0-.644-.474-1.096-1.157-1.096-.717 0-1.157.531-1.157 1.096 0 .66.451 1.111 1.157 1.111m.847-1.806v.734c0 .547-.238.746-.57.746a.53.53 0 0 1-.491-.294l-.627.288v-.57l.53-.181v-.204h-.53v-.519zm-.802.689c0 .152.057.248.232.248.141 0 .209-.05.209-.254v-.164h-.441zM131.56 67.852v-.745h6.29v.861l-5.042 3.068h5.042v.735h-6.29v-.803l5.139-3.116zM137.85 77.916h-.677v-3.484h-2.052v3.154h-.668v-3.154h-2.206v3.484h-.687v-4.268h6.29zM136.292 80.005c.977 0 1.646.93 1.646 2.178 0 .706-.194 1.394-.426 1.79l-.765-.242a2.43 2.43 0 0 0 .513-1.52c0-.841-.281-1.383-.91-1.383-1.471 0-.871 3.358-3.135 3.358-1.2 0-1.752-1.055-1.752-2.284 0-.842.262-1.567.542-2.032l.765.27a2.8 2.8 0 0 0-.649 1.84c0 .774.3 1.374.997 1.374 1.752 0 1.064-3.349 3.174-3.349M136.292 86.294c.977 0 1.646.93 1.646 2.178 0 .706-.194 1.394-.426 1.79l-.765-.242c.31-.387.513-.919.513-1.52 0-.841-.281-1.383-.91-1.383-1.471 0-.871 3.359-3.135 3.359-1.2 0-1.752-1.056-1.752-2.284 0-.843.262-1.568.542-2.033l.765.27a2.8 2.8 0 0 0-.649 1.84c0 .774.3 1.374.997 1.374 1.752 0 1.064-3.349 3.174-3.349M134.695 97.23c-1.868 0-3.232-.9-3.232-2.662 0-1.858 1.239-2.603 3.223-2.603 1.945 0 3.252.842 3.252 2.642 0 1.839-1.133 2.623-3.243 2.623m0-.832c1.645 0 2.565-.397 2.565-1.791 0-1.384-.871-1.81-2.574-1.81-1.597 0-2.545.349-2.545 1.771 0 1.365 1.026 1.83 2.554 1.83M131.56 105.589v-.745h6.29v.861l-5.042 3.068h5.042v.735h-6.29v-.803l5.139-3.116zM132.227 111.366v1.771h4.801l-.32-1.606h.629l.591 2.371h-5.701v1.858h-.667v-4.394z"/><path fill="#778186" d="M96.78 4.57H46.065a8.39 8.39 0 0 0-8.391 8.392v118.216a8.39 8.39 0 0 0 8.391 8.392h50.717a8.39 8.39 0 0 0 8.391-8.392V12.962a8.39 8.39 0 0 0-8.391-8.392"/><path fill="#000" d="M101.814 12.96v118.22a5.04 5.04 0 0 1-5.04 5.04H46.072a5.04 5.04 0 0 1-5.04-5.04V12.96c0-.982.287-1.914.783-2.688a5 5 0 0 1 4.256-2.352h50.701a5.04 5.04 0 0 1 5.041 5.04"/><path fill="#374146" d="M92.6 22.54H50.245v70.62h42.357z"/><path fill="#dedd00" d="M85.52 106.804H57.325a3.2 3.2 0 0 0 0 6.399H85.52a3.2 3.2 0 1 0 0-6.399"/><g fill="#fff" opacity=".2"><path d="M101.804 58.502v20.2l-59.988-68.43a5 5 0 0 1 4.256-2.352h11.38zM101.814 12.96v8.166L90.234 7.92h6.54a5.04 5.04 0 0 1 5.04 5.04M101.814 84.706v9.366L41.032 24.758V15.39zM41.032 81.154l48.29 55.066h2.222L41.033 78.614zM53.96 136.22h-7.887a5.04 5.04 0 0 1-5.04-5.04v-9.704z"/></g></svg>
+\ No newline at end of file
+diff --git a/examples/companion_radio/main.cpp b/examples/companion_radio/main.cpp
+index 57a33c17..21e804db 100644
+--- a/examples/companion_radio/main.cpp
++++ b/examples/companion_radio/main.cpp
+@@ -191,7 +191,9 @@ void setup() {
+ 
+ #ifdef BLE_PIN_CODE // 123456 by default
+   if (the_mesh.getNodePrefs()->ble_pin == 0) {
+-#ifdef DISPLAY_CLASS
++#ifdef BLE_PIN_FIXED
++    the_mesh.setBLEPin(BLE_PIN_CODE);
++#elif defined(DISPLAY_CLASS)
+     if (disp != NULL && BLE_PIN_CODE == 123456) {
+       StdRNG rng;
+       the_mesh.setBLEPin(rng.nextInt(100000, 999999)); // random pin each session
+diff --git a/src/helpers/esp32/SerialBLEInterface.cpp b/src/helpers/esp32/SerialBLEInterface.cpp
+index 6371cf33..8fc2a05c 100644
+--- a/src/helpers/esp32/SerialBLEInterface.cpp
++++ b/src/helpers/esp32/SerialBLEInterface.cpp
+@@ -1,5 +1,6 @@
+ #include "SerialBLEInterface.h"
+ #include "esp_mac.h"
++#include <esp_gap_ble_api.h>
+ 
+ // See the following for generating UUIDs:
+ // https://www.uuidgenerator.net/
+@@ -9,6 +10,11 @@
+ #define CHARACTERISTIC_UUID_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
+ 
+ #define ADVERT_RESTART_DELAY  1000   // millis
++#define AUTH_FAIL_RESTART_DELAY  1000 // millis
++
++#ifndef BLE_RANDOM_ADDRESS_SALT
++#define BLE_RANDOM_ADDRESS_SALT 0
++#endif
+ 
+ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code) {
+   _pin_code = pin_code;
+@@ -30,23 +36,59 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
+ 
+   BLESecurity  sec;
+   sec.setStaticPIN(pin_code);
++  sec.setRespEncryptionKey(ESP_BLE_ENC_KEY_MASK | ESP_BLE_ID_KEY_MASK);
+   sec.setAuthenticationMode(ESP_LE_AUTH_REQ_SC_MITM_BOND);
+ 
++  BLE_DEBUG_PRINTLN("bonded devices: %d", esp_ble_get_bond_device_num());
++
++#ifdef BLE_ERASE_BONDS_ON_BOOT
++  int bond_count = esp_ble_get_bond_device_num();
++  if (bond_count > 0) {
++    esp_ble_bond_dev_t* bonds = (esp_ble_bond_dev_t*)malloc(sizeof(esp_ble_bond_dev_t) * bond_count);
++    if (bonds != NULL) {
++      esp_ble_get_bond_device_list(&bond_count, bonds);
++      for (int i = 0; i < bond_count; i++) {
++        esp_ble_remove_bond_device(bonds[i].bd_addr);
++        BLE_DEBUG_PRINTLN("removed bond %d", i);
++      }
++      free(bonds);
++    }
++  }
++#endif
++
+   //BLEDevice::setPower(ESP_PWR_LVL_N8);
+ 
+   // Create the BLE Server
+   pServer = BLEDevice::createServer();
+   pServer->setCallbacks(this);
+ 
++#ifdef BLE_RANDOM_STATIC_ADDRESS
++  // Advertise with a stable random static address derived from the factory MAC.
++  // Phones key their bond by BLE address, so this lets a board that lost its
++  // NVS bonds (e.g. after a full flash) pair as a new device instead of waiting
++  // for the phone to discard a stale bond for the public address.
++  esp_bd_addr_t rand_addr;
++  esp_efuse_mac_get_default(rand_addr);
++  // esp_bd_addr_t is big-endian here: rand_addr[0] is the most significant
++  // byte and must carry the 0b11 static-random-address type bits.
++  rand_addr[1] ^= BLE_RANDOM_ADDRESS_SALT;
++  rand_addr[0] = (rand_addr[0] & 0x3F) | 0xC0;
++  pServer->getAdvertising()->setDeviceAddress(rand_addr, BLE_ADDR_TYPE_RANDOM);
++  BLE_DEBUG_PRINTLN("BLE static random address: %02X:%02X:%02X:%02X:%02X:%02X",
++    rand_addr[0], rand_addr[1], rand_addr[2], rand_addr[3], rand_addr[4], rand_addr[5]);
++#endif
++
+   // Create the BLE Service
+   pService = pServer->createService(SERVICE_UUID);
+ 
+   // Create a BLE Characteristic
+   pTxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_TX, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
+   pTxCharacteristic->setAccessPermissions(ESP_GATT_PERM_READ_ENC_MITM);
+-  pTxCharacteristic->addDescriptor(new BLE2902());
++  pCCCD = new BLE2902();
++  pCCCD->setCallbacks(this);
++  pTxCharacteristic->addDescriptor(pCCCD);
+ 
+-  BLECharacteristic * pRxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_RX, BLECharacteristic::PROPERTY_WRITE);
++  BLECharacteristic * pRxCharacteristic = pService->createCharacteristic(CHARACTERISTIC_UUID_RX, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+   pRxCharacteristic->setAccessPermissions(ESP_GATT_PERM_WRITE_ENC_MITM);
+   pRxCharacteristic->setCallbacks(this);
+ 
+@@ -83,7 +125,7 @@ void SerialBLEInterface::onAuthenticationComplete(esp_ble_auth_cmpl_t cmpl) {
+ 
+     //pServer->removePeerDevice(pServer->getConnId(), true);
+     pServer->disconnect(pServer->getConnId());
+-    adv_restart_time = millis() + ADVERT_RESTART_DELAY;
++    adv_restart_time = millis() + AUTH_FAIL_RESTART_DELAY;
+   }
+ }
+ 
+@@ -104,7 +146,8 @@ void SerialBLEInterface::onMtuChanged(BLEServer* pServer, esp_ble_gatts_cb_param
+ void SerialBLEInterface::onDisconnect(BLEServer* pServer) {
+   BLE_DEBUG_PRINTLN("onDisconnect()");
+   deviceConnected = false;
+-  if (_isEnabled) {
++  _notifyEnabled = false;
++  if (_isEnabled && adv_restart_time == 0) {
+     adv_restart_time = millis() + ADVERT_RESTART_DELAY;
+   }
+ }
+@@ -128,6 +171,23 @@ void SerialBLEInterface::onWrite(BLECharacteristic* pCharacteristic, esp_ble_gat
+   }
+ }
+ 
++// -------- BLEDescriptorCallbacks methods
++
++void SerialBLEInterface::onWrite(BLEDescriptor* pDescriptor) {
++  // The Client Characteristic Configuration Descriptor (CCCD) controls whether
++  // the client receives notifications/indications on the TX characteristic.
++  // Until the client enables notifications we must NOT send responses, otherwise
++  // the first notify (e.g. DEVICE_INFO) is lost on iOS after a fresh pairing.
++  uint8_t* value = pDescriptor->getValue();
++  size_t len = pDescriptor->getLength();
++  _notifyEnabled = (len >= 1 && (value[0] & 0x01));
++  BLE_DEBUG_PRINTLN("onWrite(CCCD): notify=%d", (int)_notifyEnabled);
++}
++
++void SerialBLEInterface::onRead(BLEDescriptor* pDescriptor) {
++  (void)pDescriptor;
++}
++
+ // ---------- public methods
+ 
+ void SerialBLEInterface::clearBuffers() {
+@@ -186,15 +246,23 @@ size_t SerialBLEInterface::writeFrame(const uint8_t src[], size_t len) {
+   return 0;
+ }
+ 
+-#define  BLE_WRITE_MIN_INTERVAL   60
++#define  BLE_WRITE_MIN_INTERVAL   30
+ 
+ bool SerialBLEInterface::isWriteBusy() const {
+   return millis() < _last_write + BLE_WRITE_MIN_INTERVAL;   // still too soon to start another write?
+ }
+ 
+ size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
++  // Only emit responses once the client is authenticated AND has enabled
++  // notifications on the TX characteristic (CCCD). On iOS, after a fresh
++  // pairing the CCCD write can arrive after the initial command; without this
++  // guard the very first notify (DEVICE_INFO) is lost, leaving the app stuck
++  // in "connecting". Responses stay queued until the client is ready.
++  bool canSend = deviceConnected && _notifyEnabled;
++
+   if (send_queue_len > 0   // first, check send queue
+     && millis() >= _last_write + BLE_WRITE_MIN_INTERVAL    // space the writes apart
++    && canSend
+   ) {
+     _last_write = millis();
+     pTxCharacteristic->setValue(send_queue[0].buf, send_queue[0].len);
+@@ -208,11 +276,18 @@ size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
+     }
+   }
+ 
+-  Frame frame;
+-  if (xQueueReceive(recv_queue, &frame, 0) == pdTRUE) {
+-    memcpy(dest, frame.buf, frame.len);
+-    BLE_DEBUG_PRINTLN("readBytes: sz=%d, hdr=%d", (uint32_t) frame.len, (uint32_t) dest[0]);
+-    return frame.len;
++  // Do not process incoming commands until the link is authenticated AND the
++  // client is ready to receive responses. On first connect after pairing the app
++  // may send CMD_DEVICE_QUERY before onAuthenticationComplete()/CCCD fire;
++  // processing it early would drop the reply (writeFrame requires deviceConnected
++  // and the notify would be lost). Keep the frame queued.
++  if (canSend) {
++    Frame frame;
++    if (xQueueReceive(recv_queue, &frame, 0) == pdTRUE) {
++      memcpy(dest, frame.buf, frame.len);
++      BLE_DEBUG_PRINTLN("readBytes: sz=%d, hdr=%d", (uint32_t) frame.len, (uint32_t) dest[0]);
++      return frame.len;
++    }
+   }
+ 
+   if (deviceConnected != oldDeviceConnected) {
+@@ -224,7 +299,9 @@ size_t SerialBLEInterface::checkRecvFrame(uint8_t dest[]) {
+       //pServer->getAdvertising()->setMinInterval(500);
+       //pServer->getAdvertising()->setMaxInterval(1000);
+ 
+-      adv_restart_time = millis() + ADVERT_RESTART_DELAY;
++      if (adv_restart_time == 0) {
++        adv_restart_time = millis() + ADVERT_RESTART_DELAY;
++      }
+     } else {
+       BLE_DEBUG_PRINTLN("SerialBLEInterface -> stopping advertising");
+       BLE_DEBUG_PRINTLN("SerialBLEInterface -> connecting...");
+diff --git a/src/helpers/esp32/SerialBLEInterface.h b/src/helpers/esp32/SerialBLEInterface.h
+index 9fb6adba..a30ff803 100644
+--- a/src/helpers/esp32/SerialBLEInterface.h
++++ b/src/helpers/esp32/SerialBLEInterface.h
+@@ -8,11 +8,13 @@
+ #include <freertos/FreeRTOS.h>
+ #include <freertos/queue.h>
+ 
+-class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLEServerCallbacks, BLECharacteristicCallbacks {
++class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLEServerCallbacks, BLECharacteristicCallbacks, BLEDescriptorCallbacks {
+   BLEServer *pServer;
+   BLEService *pService;
+   BLECharacteristic * pTxCharacteristic;
++  BLE2902 * pCCCD;
+   bool deviceConnected;
++  bool _notifyEnabled;
+   bool oldDeviceConnected;
+   bool _isEnabled;
+   uint16_t last_conn_id;
+@@ -25,7 +27,7 @@ class SerialBLEInterface : public BaseSerialInterface, BLESecurityCallbacks, BLE
+     uint8_t buf[MAX_FRAME_SIZE];
+   };
+ 
+-  #define FRAME_QUEUE_SIZE  4
++  #define FRAME_QUEUE_SIZE  8
+   StaticQueue_t recv_queue_state;
+   uint8_t recv_queue_storage[FRAME_QUEUE_SIZE * sizeof(Frame)];
+   QueueHandle_t recv_queue;
+@@ -51,11 +53,17 @@ protected:
+   // BLECharacteristicCallbacks methods
+   void onWrite(BLECharacteristic* pCharacteristic, esp_ble_gatts_cb_param_t* param) override;
+ 
++  // BLEDescriptorCallbacks methods
++  void onWrite(BLEDescriptor* pDescriptor) override;
++  void onRead(BLEDescriptor* pDescriptor) override;
++
+ public:
+   SerialBLEInterface() {
+     pServer = NULL;
+     pService = NULL;
++    pCCCD = NULL;
+     deviceConnected = false;
++    _notifyEnabled = false;
+     oldDeviceConnected = false;
+     adv_restart_time = 0;
+     _isEnabled = false;
+diff --git a/variants/arduino_nesso_n1/NessoDisplay.cpp b/variants/arduino_nesso_n1/NessoDisplay.cpp
+new file mode 100644
+index 00000000..672007fb
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoDisplay.cpp
+@@ -0,0 +1,69 @@
++#include "NessoDisplay.h"
++
++NessoPanel::NessoPanel() {
++  {
++    auto cfg = bus.config();
++    cfg.pin_mosi = P_LORA_MOSI;
++    cfg.pin_miso = P_LORA_MISO;
++    cfg.pin_sclk = P_LORA_SCLK;
++    cfg.pin_dc = P_LCD_DC;
++    cfg.freq_write = 40000000;
++    bus.config(cfg);
++    panel.setBus(&bus);
++  }
++  {
++    auto cfg = panel.config();
++    cfg.invert = true;
++    cfg.pin_cs = P_LCD_CS;
++    cfg.pin_rst = -1;
++    cfg.pin_busy = -1;
++    cfg.panel_width = 135;
++    cfg.panel_height = 240;
++    cfg.offset_x = 52;
++    cfg.offset_y = 40;
++    panel.config(cfg);
++  }
++  setPanel(&panel);
++}
++
++bool NessoMeshDisplay::begin() {
++  nessoExpander.pinMode(NESSO_LCD_BACKLIGHT, OUTPUT);
++  nessoExpander.pinMode(NESSO_LCD_RESET, OUTPUT);
++
++  nessoExpander.digitalWrite(NESSO_LCD_BACKLIGHT, LOW);
++  nessoExpander.digitalWrite(NESSO_LCD_RESET, LOW);
++  delay(100);
++  nessoExpander.digitalWrite(NESSO_LCD_RESET, HIGH);
++  delay(20);
++
++  display->init();
++  display->setRotation(1);
++  display->setColorDepth(8);
++  display->setTextColor(TFT_WHITE);
++
++  buffer.setColorDepth(8);
++  buffer.setPsram(false);
++  if (!buffer.createSprite(width(), height())) {
++    return false;
++  }
++
++  nessoExpander.digitalWrite(NESSO_LCD_BACKLIGHT, HIGH);
++  _isOn = true;
++  return true;
++}
++
++void NessoMeshDisplay::turnOn() {
++  if (!_isOn) {
++    display->wakeup();
++    nessoExpander.digitalWrite(NESSO_LCD_BACKLIGHT, HIGH);
++    _isOn = true;
++  }
++}
++
++void NessoMeshDisplay::turnOff() {
++  if (_isOn) {
++    nessoExpander.digitalWrite(NESSO_LCD_BACKLIGHT, LOW);
++    display->sleep();
++    _isOn = false;
++  }
++}
+diff --git a/variants/arduino_nesso_n1/NessoDisplay.h b/variants/arduino_nesso_n1/NessoDisplay.h
+new file mode 100644
+index 00000000..efbc166c
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoDisplay.h
+@@ -0,0 +1,25 @@
++#pragma once
++
++#include <helpers/ui/LGFXDisplay.h>
++#include "NessoExpander.h"
++
++#define LGFX_USE_V1
++#include <LovyanGFX.hpp>
++
++class NessoPanel : public lgfx::LGFX_Device {
++  lgfx::Panel_ST7789 panel;
++  lgfx::Bus_SPI bus;
++
++public:
++  NessoPanel();
++};
++
++class NessoMeshDisplay : public LGFXDisplay {
++  NessoPanel panel;
++
++public:
++  NessoMeshDisplay() : LGFXDisplay(240, 135, panel) {}
++  bool begin();
++  void turnOn() override;
++  void turnOff() override;
++};
+diff --git a/variants/arduino_nesso_n1/NessoExpander.cpp b/variants/arduino_nesso_n1/NessoExpander.cpp
+new file mode 100644
+index 00000000..664b3514
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoExpander.cpp
+@@ -0,0 +1,207 @@
++#include "NessoExpander.h"
++
++#define NESSO_EXP_REG_RESET          0x01
++#define NESSO_EXP_REG_OUTPUT_ENABLE  0x03
++#define NESSO_EXP_REG_OUTPUT         0x05
++#define NESSO_EXP_REG_HIGH_Z         0x07
++#define NESSO_EXP_REG_INPUT_DEFAULT  0x09
++#define NESSO_EXP_REG_PULL_ENABLE    0x0B
++#define NESSO_EXP_REG_PULL_SELECT    0x0D
++#define NESSO_EXP_REG_INPUT          0x0F
++#define NESSO_EXP_REG_INT_MASK       0x11
++#define NESSO_EXP_REG_INT_STATUS     0x13
++
++#define NESSO_MULTI_CLICK_WINDOW_MS  280
++
++NessoExpander nessoExpander;
++
++int NessoExpander::indexFor(uint8_t address) const {
++  if (address == NESSO_EXPANDER_E0) return 0;
++  if (address == NESSO_EXPANDER_E1) return 1;
++  return -1;
++}
++
++bool NessoExpander::writeRegister(uint8_t address, uint8_t reg, uint8_t value) {
++  Wire.beginTransmission(address);
++  Wire.write(reg);
++  Wire.write(value);
++  return Wire.endTransmission() == 0;
++}
++
++bool NessoExpander::readRegister(uint8_t address, uint8_t reg, uint8_t& value) {
++  Wire.beginTransmission(address);
++  Wire.write(reg);
++  if (Wire.endTransmission(false) != 0) return false;
++  if (Wire.requestFrom(address, (uint8_t)1) != 1) return false;
++  value = Wire.read();
++  return true;
++}
++
++bool NessoExpander::writeBitRegister(uint8_t address, uint8_t reg, uint8_t bit, bool value) {
++  uint8_t regValue = 0;
++  if (!readRegister(address, reg, regValue)) return false;
++  if (value) {
++    regValue |= (1 << bit);
++  } else {
++    regValue &= ~(1 << bit);
++  }
++  return writeRegister(address, reg, regValue);
++}
++
++bool NessoExpander::readBitRegister(uint8_t address, uint8_t reg, uint8_t bit, bool& value) {
++  uint8_t regValue = 0;
++  if (!readRegister(address, reg, regValue)) return false;
++  value = (regValue & (1 << bit)) != 0;
++  return true;
++}
++
++bool NessoExpander::ensure(uint8_t address) {
++  int idx = indexFor(address);
++  if (idx < 0) return false;
++  if (initialized[idx]) return true;
++
++  uint8_t ignored = 0;
++  readRegister(address, NESSO_EXP_REG_RESET, ignored);
++  if (!writeRegister(address, NESSO_EXP_REG_RESET, 0x01)) return false;
++  if (!readRegister(address, NESSO_EXP_REG_RESET, ignored)) return false;
++
++  if (!writeRegister(address, NESSO_EXP_REG_INPUT_DEFAULT, 0xFF)) return false;
++  if (!writeRegister(address, NESSO_EXP_REG_INT_MASK, 0xFF)) return false;
++  if (!writeRegister(address, NESSO_EXP_REG_PULL_ENABLE, 0x00)) return false;
++  if (!writeRegister(address, NESSO_EXP_REG_OUTPUT_ENABLE, 0x00)) return false;
++  if (!readRegister(address, NESSO_EXP_REG_INT_STATUS, ignored)) return false;
++
++  initialized[idx] = true;
++  return true;
++}
++
++bool NessoExpander::begin() {
++  return ensure(NESSO_EXPANDER_E0) && ensure(NESSO_EXPANDER_E1);
++}
++
++#ifdef NESSO_DIAG
++bool NessoExpander::debugReadRegister(uint8_t address, uint8_t reg, uint8_t& value) {
++  return readRegister(address, reg, value);
++}
++#endif
++
++bool NessoExpander::pinMode(NessoExpanderPin pin, uint8_t mode) {
++  if (!ensure(pin.address)) return false;
++
++  if (!writeBitRegister(pin.address, NESSO_EXP_REG_OUTPUT_ENABLE, pin.pin, mode == OUTPUT)) return false;
++  if (mode == OUTPUT) {
++    return writeBitRegister(pin.address, NESSO_EXP_REG_PULL_ENABLE, pin.pin, false) &&
++           writeBitRegister(pin.address, NESSO_EXP_REG_HIGH_Z, pin.pin, false);
++  }
++  if (mode == INPUT_PULLUP) {
++    return writeBitRegister(pin.address, NESSO_EXP_REG_PULL_ENABLE, pin.pin, true) &&
++           writeBitRegister(pin.address, NESSO_EXP_REG_PULL_SELECT, pin.pin, true);
++  }
++  if (mode == INPUT_PULLDOWN) {
++    return writeBitRegister(pin.address, NESSO_EXP_REG_PULL_ENABLE, pin.pin, true) &&
++           writeBitRegister(pin.address, NESSO_EXP_REG_PULL_SELECT, pin.pin, false);
++  }
++  return writeBitRegister(pin.address, NESSO_EXP_REG_PULL_ENABLE, pin.pin, false);
++}
++
++bool NessoExpander::digitalWrite(NessoExpanderPin pin, uint8_t value) {
++  if (!ensure(pin.address)) return false;
++  return writeBitRegister(pin.address, NESSO_EXP_REG_OUTPUT, pin.pin, value == HIGH);
++}
++
++int NessoExpander::digitalRead(NessoExpanderPin pin) {
++  if (!ensure(pin.address)) return LOW;
++  bool value = false;
++  if (!readBitRegister(pin.address, NESSO_EXP_REG_INPUT, pin.pin, value)) return LOW;
++  return value ? HIGH : LOW;
++}
++
++NessoExpanderButton::NessoExpanderButton(NessoExpanderPin pin, int longPressMillis, bool reverse)
++    : pin(pin), prev(reverse ? HIGH : LOW), reverse(reverse), longMillis(longPressMillis),
++      downAt(0), clickCount(0), lastClickTime(0), pendingClick(false), cancel(false) {
++}
++
++void NessoExpanderButton::begin() {
++  nessoExpander.pinMode(pin, reverse ? INPUT_PULLUP : INPUT_PULLDOWN);
++  prev = nessoExpander.digitalRead(pin);
++}
++
++bool NessoExpanderButton::isPressed(int level) const {
++  return reverse ? level == LOW : level != LOW;
++}
++
++bool NessoExpanderButton::isPressed() const {
++  return isPressed(nessoExpander.digitalRead(pin));
++}
++
++void NessoExpanderButton::cancelClick() {
++  cancel = true;
++  downAt = 0;
++  clickCount = 0;
++  lastClickTime = 0;
++  pendingClick = false;
++}
++
++int NessoExpanderButton::check(bool repeatClick) {
++  int event = BUTTON_EVENT_NONE;
++  int level = nessoExpander.digitalRead(pin);
++
++  if (level != prev) {
++    if (isPressed(level)) {
++      downAt = millis();
++    } else {
++      if (longMillis > 0) {
++        if (downAt > 0 && (unsigned long)(millis() - downAt) < (unsigned long)longMillis) {
++          clickCount++;
++          lastClickTime = millis();
++          pendingClick = true;
++        }
++      } else {
++        clickCount++;
++        lastClickTime = millis();
++        pendingClick = true;
++      }
++      downAt = 0;
++    }
++    prev = level;
++  }
++
++  if (!isPressed(level) && cancel) {
++    cancel = false;
++  }
++
++  if (longMillis > 0 && downAt > 0 && (unsigned long)(millis() - downAt) >= (unsigned long)longMillis) {
++    if (pendingClick) {
++      cancelClick();
++    } else {
++      event = BUTTON_EVENT_LONG_PRESS;
++      downAt = 0;
++      clickCount = 0;
++      lastClickTime = 0;
++      pendingClick = false;
++    }
++  }
++
++  if (downAt > 0 && repeatClick && (unsigned long)(millis() - downAt) >= 700) {
++    event = BUTTON_EVENT_CLICK;
++  }
++
++  if (pendingClick && (unsigned long)(millis() - lastClickTime) >= NESSO_MULTI_CLICK_WINDOW_MS) {
++    if (downAt > 0) return event;
++    if (!cancel) {
++      if (clickCount == 1) {
++        event = BUTTON_EVENT_CLICK;
++      } else if (clickCount == 2) {
++        event = BUTTON_EVENT_DOUBLE_CLICK;
++      } else if (clickCount >= 3) {
++        event = BUTTON_EVENT_TRIPLE_CLICK;
++      }
++    }
++    cancel = false;
++    clickCount = 0;
++    lastClickTime = 0;
++    pendingClick = false;
++  }
++
++  return event;
++}
+diff --git a/variants/arduino_nesso_n1/NessoExpander.h b/variants/arduino_nesso_n1/NessoExpander.h
+new file mode 100644
+index 00000000..2444af72
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoExpander.h
+@@ -0,0 +1,69 @@
++#pragma once
++
++#include <Arduino.h>
++#include <Wire.h>
++#include <helpers/ui/MomentaryButton.h>
++
++struct NessoExpanderPin {
++  uint8_t address;
++  uint8_t pin;
++};
++
++static constexpr uint8_t NESSO_EXPANDER_E0 = 0x43;
++static constexpr uint8_t NESSO_EXPANDER_E1 = 0x44;
++
++static constexpr NessoExpanderPin NESSO_KEY1 = {NESSO_EXPANDER_E0, 0};
++static constexpr NessoExpanderPin NESSO_KEY2 = {NESSO_EXPANDER_E0, 1};
++static constexpr NessoExpanderPin NESSO_LORA_LNA_ENABLE = {NESSO_EXPANDER_E0, 5};
++static constexpr NessoExpanderPin NESSO_LORA_ANTENNA_SWITCH = {NESSO_EXPANDER_E0, 6};
++static constexpr NessoExpanderPin NESSO_LORA_ENABLE = {NESSO_EXPANDER_E0, 7};
++
++static constexpr NessoExpanderPin NESSO_POWEROFF = {NESSO_EXPANDER_E1, 0};
++static constexpr NessoExpanderPin NESSO_LCD_RESET = {NESSO_EXPANDER_E1, 1};
++static constexpr NessoExpanderPin NESSO_GROVE_POWER_EN = {NESSO_EXPANDER_E1, 2};
++static constexpr NessoExpanderPin NESSO_VIN_DETECT = {NESSO_EXPANDER_E1, 5};
++static constexpr NessoExpanderPin NESSO_LCD_BACKLIGHT = {NESSO_EXPANDER_E1, 6};
++static constexpr NessoExpanderPin NESSO_LED_BUILTIN = {NESSO_EXPANDER_E1, 7};
++
++class NessoExpander {
++  bool initialized[2] = {false, false};
++
++  int indexFor(uint8_t address) const;
++  bool ensure(uint8_t address);
++  bool writeRegister(uint8_t address, uint8_t reg, uint8_t value);
++  bool readRegister(uint8_t address, uint8_t reg, uint8_t& value);
++  bool writeBitRegister(uint8_t address, uint8_t reg, uint8_t bit, bool value);
++  bool readBitRegister(uint8_t address, uint8_t reg, uint8_t bit, bool& value);
++
++public:
++  bool begin();
++  bool pinMode(NessoExpanderPin pin, uint8_t mode);
++  bool digitalWrite(NessoExpanderPin pin, uint8_t value);
++  int digitalRead(NessoExpanderPin pin);
++#ifdef NESSO_DIAG
++  bool debugReadRegister(uint8_t address, uint8_t reg, uint8_t& value);
++#endif
++};
++
++class NessoExpanderButton {
++  NessoExpanderPin pin;
++  int8_t prev;
++  bool reverse;
++  int longMillis;
++  unsigned long downAt;
++  uint8_t clickCount;
++  unsigned long lastClickTime;
++  bool pendingClick;
++  bool cancel;
++
++  bool isPressed(int level) const;
++
++public:
++  NessoExpanderButton(NessoExpanderPin pin, int longPressMillis = 0, bool reverse = true);
++  void begin();
++  int check(bool repeatClick = false);
++  void cancelClick();
++  bool isPressed() const;
++};
++
++extern NessoExpander nessoExpander;
+diff --git a/variants/arduino_nesso_n1/NessoN1Board.cpp b/variants/arduino_nesso_n1/NessoN1Board.cpp
+new file mode 100644
+index 00000000..c54a281b
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoN1Board.cpp
+@@ -0,0 +1,151 @@
++#include "NessoN1Board.h"
++
++static constexpr uint8_t BQ27220_I2C_ADDR = 0x55;
++static constexpr uint8_t BQ27220_VOLTAGE_REG = 0x08;
++static constexpr uint8_t AW32001E_I2C_ADDR = 0x49;
++
++static bool readI2C16LE(uint8_t address, uint8_t reg, uint16_t& value) {
++  Wire.beginTransmission(address);
++  Wire.write(reg);
++  if (Wire.endTransmission(false) != 0) return false;
++  if (Wire.requestFrom(address, (uint8_t)2) != 2) return false;
++  uint8_t lo = Wire.read();
++  uint8_t hi = Wire.read();
++  value = ((uint16_t)hi << 8) | lo;
++  return true;
++}
++
++static bool writeI2CRegister(uint8_t address, uint8_t reg, uint8_t value) {
++  Wire.beginTransmission(address);
++  Wire.write(reg);
++  Wire.write(value);
++  return Wire.endTransmission() == 0;
++}
++
++static void initCharger() {
++  writeI2CRegister(AW32001E_I2C_ADDR, 0x02, 0x1f);  // charge current 256mA
++  writeI2CRegister(AW32001E_I2C_ADDR, 0x05, 0x1a);  // disable watchdog
++  writeI2CRegister(AW32001E_I2C_ADDR, 0x01, 0xa2);  // UVLO 2.580V, charge enable, HIZ off
++  writeI2CRegister(AW32001E_I2C_ADDR, 0x00, 0x8f);  // DPM 4.520V
++}
++
++#ifdef NESSO_DIAG
++static void dumpExpander(uint8_t address, const char* label) {
++  Serial.printf("[NESSO_DIAG] %s 0x%02X", label, address);
++  for (uint8_t reg = 0x01; reg <= 0x13; reg += 2) {
++    uint8_t value = 0;
++    if (nessoExpander.debugReadRegister(address, reg, value)) {
++      Serial.printf(" r%02X=%02X", reg, value);
++    } else {
++      Serial.printf(" r%02X=??", reg);
++    }
++  }
++  Serial.println();
++}
++
++static void dumpLoRaPins(const char* label) {
++  Serial.printf("[NESSO_DIAG] %s NSS=%d BUSY=%d DIO1=%d\n",
++                label,
++                digitalRead(P_LORA_NSS),
++                digitalRead(P_LORA_BUSY),
++                digitalRead(P_LORA_DIO_1));
++}
++#endif
++
++void NessoN1Board::begin() {
++  ESP32Board::begin();
++  Wire.setClock(400000);
++  initCharger();
++  bool expanderOk = nessoExpander.begin();
++
++  pinMode(P_LORA_NSS, OUTPUT);
++  digitalWrite(P_LORA_NSS, HIGH);
++  pinMode(P_LORA_BUSY, INPUT);
++  pinMode(P_LORA_DIO_1, INPUT);
++
++#ifdef NESSO_DIAG
++  Serial.printf("[NESSO_DIAG] expander begin: %s\n", expanderOk ? "ok" : "failed");
++  dumpExpander(NESSO_EXPANDER_E0, "after begin E0");
++  dumpExpander(NESSO_EXPANDER_E1, "after begin E1");
++  dumpLoRaPins("after gpio init");
++#endif
++
++  nessoExpander.pinMode(NESSO_KEY1, INPUT_PULLUP);
++  nessoExpander.pinMode(NESSO_KEY2, INPUT_PULLUP);
++  nessoExpander.pinMode(NESSO_VIN_DETECT, INPUT);
++
++  nessoExpander.digitalWrite(NESSO_LED_BUILTIN, LOW);
++  nessoExpander.pinMode(NESSO_LED_BUILTIN, OUTPUT);
++
++  nessoExpander.digitalWrite(NESSO_POWEROFF, LOW);
++  nessoExpander.pinMode(NESSO_POWEROFF, OUTPUT);
++
++  nessoExpander.digitalWrite(NESSO_LORA_ENABLE, LOW);
++  nessoExpander.pinMode(NESSO_LORA_ENABLE, OUTPUT);
++  delay(100);
++  nessoExpander.digitalWrite(NESSO_LORA_ENABLE, HIGH);
++  delay(100);
++
++  nessoExpander.digitalWrite(NESSO_LORA_LNA_ENABLE, HIGH);
++  nessoExpander.pinMode(NESSO_LORA_LNA_ENABLE, OUTPUT);
++  nessoExpander.digitalWrite(NESSO_LORA_ANTENNA_SWITCH, HIGH);
++  nessoExpander.pinMode(NESSO_LORA_ANTENNA_SWITCH, OUTPUT);
++
++  nessoExpander.digitalWrite(NESSO_GROVE_POWER_EN, HIGH);
++  nessoExpander.pinMode(NESSO_GROVE_POWER_EN, OUTPUT);
++
++#ifdef NESSO_DIAG
++  dumpExpander(NESSO_EXPANDER_E0, "after lora enable E0");
++  dumpLoRaPins("after lora enable");
++#endif
++}
++
++void NessoN1Board::onBeforeTransmit() {
++  nessoExpander.digitalWrite(NESSO_LED_BUILTIN, HIGH);
++  nessoExpander.digitalWrite(NESSO_LORA_LNA_ENABLE, LOW);
++}
++
++void NessoN1Board::onAfterTransmit() {
++  nessoExpander.digitalWrite(NESSO_LORA_LNA_ENABLE, HIGH);
++  nessoExpander.digitalWrite(NESSO_LED_BUILTIN, LOW);
++}
++
++void NessoN1Board::powerOff() {
++  nessoExpander.digitalWrite(NESSO_LED_BUILTIN, LOW);
++  nessoExpander.digitalWrite(NESSO_LCD_BACKLIGHT, LOW);
++  nessoExpander.digitalWrite(NESSO_LORA_LNA_ENABLE, LOW);
++  nessoExpander.digitalWrite(NESSO_LORA_ANTENNA_SWITCH, LOW);
++  nessoExpander.digitalWrite(NESSO_LORA_ENABLE, LOW);
++
++  nessoExpander.digitalWrite(NESSO_POWEROFF, HIGH);
++  delay(250);
++  nessoExpander.digitalWrite(NESSO_POWEROFF, LOW);
++
++  while (true) {
++    delay(1000);
++  }
++}
++
++bool NessoN1Board::isExternalPowered() {
++  return nessoExpander.digitalRead(NESSO_VIN_DETECT) == HIGH;
++}
++
++uint16_t NessoN1Board::readBatteryMilliVolts() {
++  uint16_t value = 0;
++  if (!readI2C16LE(BQ27220_I2C_ADDR, BQ27220_VOLTAGE_REG, value)) {
++    return 0;
++  }
++  return value;
++}
++
++uint16_t NessoN1Board::getBattMilliVolts() {
++  uint16_t value = readBatteryMilliVolts();
++  if (value > 0) {
++    lastBatteryMilliVolts = value;
++  }
++  return lastBatteryMilliVolts;
++}
++
++const char* NessoN1Board::getManufacturerName() const {
++  return "Arduino Nesso N1";
++}
+diff --git a/variants/arduino_nesso_n1/NessoN1Board.h b/variants/arduino_nesso_n1/NessoN1Board.h
+new file mode 100644
+index 00000000..787bb3f7
+--- /dev/null
++++ b/variants/arduino_nesso_n1/NessoN1Board.h
+@@ -0,0 +1,20 @@
++#pragma once
++
++#include <Arduino.h>
++#include <helpers/ESP32Board.h>
++#include "NessoExpander.h"
++
++class NessoN1Board : public ESP32Board {
++  uint16_t lastBatteryMilliVolts = 0;
++
++  uint16_t readBatteryMilliVolts();
++
++public:
++  void begin();
++  void onBeforeTransmit() override;
++  void onAfterTransmit() override;
++  void powerOff() override;
++  bool isExternalPowered() override;
++  uint16_t getBattMilliVolts() override;
++  const char* getManufacturerName() const override;
++};
+diff --git a/variants/arduino_nesso_n1/platformio.ini b/variants/arduino_nesso_n1/platformio.ini
+new file mode 100644
+index 00000000..51c45ced
+--- /dev/null
++++ b/variants/arduino_nesso_n1/platformio.ini
+@@ -0,0 +1,173 @@
++[Nesso_N1]
++extends = esp32c6_base
++board = arduino_nesso_n1
++board_build.partitions = default_16MB.csv
++build_flags =
++  ${esp32c6_base.build_flags}
++  -I variants/arduino_nesso_n1
++  -D LORA_FREQ=910.525
++  -D LORA_BW=62.5
++  -D LORA_SF=7
++  -D LORA_CR=5
++  -D ARDUINO_USB_CDC_ON_BOOT=1
++  -D ARDUINO_USB_MODE=1
++  -D P_LORA_SCLK=20
++  -D P_LORA_MISO=22
++  -D P_LORA_MOSI=21
++  -D P_LORA_NSS=23
++  -D P_LORA_DIO_1=15
++  -D P_LORA_BUSY=19
++  -D P_LORA_RESET=RADIOLIB_NC
++  -D P_LCD_CS=17
++  -D P_LCD_DC=16
++  -D PIN_BOARD_SDA=10
++  -D PIN_BOARD_SCL=8
++  -D PIN_BUZZER=11
++  -D USE_SX1262
++  -D RADIO_CLASS=CustomSX1262
++  -D WRAPPER_CLASS=CustomSX1262Wrapper
++  -D LORA_TX_POWER=22
++  -D SX126X_DIO2_AS_RF_SWITCH=true
++  -D SX126X_DIO3_TCXO_VOLTAGE=3.0
++  -D SX126X_USE_REGULATOR_LDO=true
++  -D SX126X_CURRENT_LIMIT=140
++  -D SX126X_RX_BOOSTED_GAIN=1
++  -D DISPLAY_CLASS=NessoMeshDisplay
++  -D KEEP_DISPLAY_ON_USB=1
++  -D DISABLE_WIFI_OTA=1
++build_src_filter = ${esp32c6_base.build_src_filter}
++  +<../variants/arduino_nesso_n1/*.cpp>
++  +<helpers/ui/BaseUITask.cpp>
++  +<helpers/ui/LGFXDisplay.cpp>
++  +<helpers/ui/buzzer.cpp>
++lib_deps =
++  ${esp32c6_base.lib_deps}
++  lovyan03/LovyanGFX @ ^1.2.7
++  end2endzone/NonBlockingRTTTL @ ^1.3.0
++
++[env:Nesso_N1_companion_radio_usb]
++extends = Nesso_N1
++build_flags =
++  ${Nesso_N1.build_flags}
++  ${sensor_base.build_flags}
++  -D ENV_SENSORS
++  -D ENV_INCLUDE_GPS=0
++  -UENV_INCLUDE_AHTX0
++  -UENV_INCLUDE_SHT4X
++  -UENV_INCLUDE_INA226
++  -I src/helpers/ui/companion-new
++  -D HAS_UI_TASK
++  -D PIN_USER_BTN=0
++  -D MAX_CONTACTS=350
++  -D MAX_GROUP_CHANNELS=40
++  -D OFFLINE_QUEUE_SIZE=256
++  -D ENABLE_USB_INTERFACE
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<helpers/esp32/*.cpp>
++  -<helpers/esp32/ESPNOWRadio.cpp>
++  +<helpers/sensors>
++  +<../examples/companion_radio/*.cpp>
++  +<helpers/ui/companion-new>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++  ${sensor_base.lib_deps}
++  densaugeo/base64 @ ~1.4.0
++
++[env:Nesso_N1_companion_radio_ble]
++extends = Nesso_N1
++build_flags =
++  ${Nesso_N1.build_flags}
++  ${sensor_base.build_flags}
++  -D ENV_SENSORS
++  -D ENV_INCLUDE_GPS=0
++  -UENV_INCLUDE_AHTX0
++  -UENV_INCLUDE_SHT4X
++  -UENV_INCLUDE_INA226
++  -I src/helpers/ui/companion-new
++  -D HAS_UI_TASK
++  -D PIN_USER_BTN=0
++  -D MAX_CONTACTS=350
++  -D MAX_GROUP_CHANNELS=40
++  -D BLE_PIN_CODE=123456
++  -D BLE_PIN_FIXED
++  -D BLE_RANDOM_STATIC_ADDRESS=1
++  -D BLE_RANDOM_ADDRESS_SALT=0x5A
++  -D BLE_DEBUG_LOGGING=1
++  -D OFFLINE_QUEUE_SIZE=256
++  -D ENABLE_WIFI_INTERFACE
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<helpers/esp32/*.cpp>
++  -<helpers/esp32/ESPNOWRadio.cpp>
++  +<helpers/wifi/*.cpp>
++  +<helpers/sensors>
++  +<../examples/companion_radio/*.cpp>
++  +<helpers/ui/companion-new>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++  ${sensor_base.lib_deps}
++  densaugeo/base64 @ ~1.4.0
++
++[env:Nesso_N1_repeater]
++extends = Nesso_N1
++build_flags =
++  ${Nesso_N1.build_flags}
++  -D ADVERT_NAME='"Nesso N1 Repeater"'
++  -D ADVERT_LAT=0.0
++  -D ADVERT_LON=0.0
++  -D ADMIN_PASSWORD='"password"'
++  -D MAX_NEIGHBOURS=50
++  -D HAS_UI_TASK
++  -I src/helpers/ui/server
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<helpers/ui/server>
++  +<../examples/simple_repeater>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++
++[env:Nesso_N1_room_server]
++extends = Nesso_N1
++build_flags =
++  ${Nesso_N1.build_flags}
++  -D ADVERT_NAME='"Nesso N1 Room"'
++  -D ADVERT_LAT=0.0
++  -D ADVERT_LON=0.0
++  -D ADMIN_PASSWORD='"password"'
++  -D ROOM_PASSWORD='"hello"'
++  -D HAS_UI_TASK
++  -I src/helpers/ui/server
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<helpers/ui/server>
++  +<../examples/simple_room_server>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++
++[env:Nesso_N1_kiss_modem]
++extends = Nesso_N1
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<../examples/kiss_modem/>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++
++[env:Nesso_N1_sensor]
++extends = Nesso_N1
++build_flags =
++  ${Nesso_N1.build_flags}
++  ${sensor_base.build_flags}
++  -D ENV_SENSORS
++  -D ENV_INCLUDE_GPS=0
++  -UENV_INCLUDE_AHTX0
++  -UENV_INCLUDE_SHT4X
++  -UENV_INCLUDE_INA226
++  -D ADVERT_NAME='"Nesso N1 Sensor"'
++  -D ADVERT_LAT=0.0
++  -D ADVERT_LON=0.0
++  -D ADMIN_PASSWORD='"password"'
++  -D HAS_UI_TASK
++  -I src/helpers/ui/server
++build_src_filter = ${Nesso_N1.build_src_filter}
++  +<helpers/sensors>
++  +<helpers/ui/server>
++  +<../examples/simple_sensor>
++lib_deps =
++  ${Nesso_N1.lib_deps}
++  ${sensor_base.lib_deps}
+diff --git a/variants/arduino_nesso_n1/target.cpp b/variants/arduino_nesso_n1/target.cpp
+new file mode 100644
+index 00000000..27b4afbc
+--- /dev/null
++++ b/variants/arduino_nesso_n1/target.cpp
+@@ -0,0 +1,49 @@
++#include <Arduino.h>
++#include "target.h"
++
++NessoN1Board board;
++
++#if defined(P_LORA_SCLK)
++  RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY, SPI);
++#else
++  RADIO_CLASS radio = new Module(P_LORA_NSS, P_LORA_DIO_1, P_LORA_RESET, P_LORA_BUSY);
++#endif
++
++WRAPPER_CLASS radio_driver(radio, board);
++
++ESP32RTCClock fallback_clock;
++AutoDiscoverRTCClock rtc_clock(fallback_clock);
++#ifdef ENV_SENSORS
++  EnvironmentSensorManager sensors;
++#else
++  SensorManager sensors;
++#endif
++
++#ifdef DISPLAY_CLASS
++  DISPLAY_CLASS display;
++  NessoExpanderButton user_btn(NESSO_KEY1, 1000, true);
++  #ifdef HAS_UI_TASK
++    UITask ui_task(&board, &display);
++  #endif
++#endif
++
++bool radio_init() {
++  fallback_clock.begin();
++  rtc_clock.begin(Wire);
++
++#if defined(P_LORA_SCLK)
++  pinMode(P_LCD_CS, OUTPUT);
++  digitalWrite(P_LCD_CS, HIGH);
++  pinMode(P_LORA_NSS, OUTPUT);
++  digitalWrite(P_LORA_NSS, HIGH);
++  SPI.begin(P_LORA_SCLK, P_LORA_MISO, P_LORA_MOSI);
++  return radio.std_init(&SPI);
++#else
++  return radio.std_init();
++#endif
++}
++
++mesh::LocalIdentity radio_new_identity() {
++  RadioNoiseListener rng(radio);
++  return mesh::LocalIdentity(&rng);
++}
+diff --git a/variants/arduino_nesso_n1/target.h b/variants/arduino_nesso_n1/target.h
+new file mode 100644
+index 00000000..7274a075
+--- /dev/null
++++ b/variants/arduino_nesso_n1/target.h
+@@ -0,0 +1,41 @@
++#pragma once
++
++#define RADIOLIB_STATIC_ONLY 1
++#include <RadioLib.h>
++#include <helpers/radiolib/RadioLibWrappers.h>
++#include <helpers/radiolib/CustomSX1262Wrapper.h>
++#include <helpers/AutoDiscoverRTCClock.h>
++#ifdef ENV_SENSORS
++  #include <helpers/sensors/EnvironmentSensorManager.h>
++#else
++  #include <helpers/SensorManager.h>
++#endif
++#include "NessoN1Board.h"
++
++#ifdef DISPLAY_CLASS
++  #include "NessoDisplay.h"
++  #include "NessoExpander.h"
++  #ifdef HAS_UI_TASK
++    #include <UITask.h>
++  #endif
++#endif
++
++extern NessoN1Board board;
++extern WRAPPER_CLASS radio_driver;
++extern AutoDiscoverRTCClock rtc_clock;
++#ifdef ENV_SENSORS
++  extern EnvironmentSensorManager sensors;
++#else
++  extern SensorManager sensors;
++#endif
++
++#ifdef DISPLAY_CLASS
++  extern DISPLAY_CLASS display;
++  extern NessoExpanderButton user_btn;
++  #ifdef HAS_UI_TASK
++    extern UITask ui_task;
++  #endif
++#endif
++
++bool radio_init();
++mesh::LocalIdentity radio_new_identity();
