@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshCore for Arduino Nesso N1 - Browser installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.1.0/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: light dark; --bg:#ffffff; --fg:#1b1b1f; --muted:#5f6368; --card:#f4f5f7; --line:#d7d9de; --accent:#1a73e8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#16171a; --fg:#ececf0; --muted:#a0a3aa; --card:#22242a; --line:#34373f; --accent:#8ab4f8; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
+    main { max-width:52rem; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    h1 { font-size:1.6rem; margin-bottom:.25rem; }
+    h2 { margin-top:2rem; font-size:1.2rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--card); border-radius:.75rem; padding:1rem 1.25rem; margin:1.25rem 0; }
+    .roles { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); }
+    .role { border:1px solid var(--line); border-radius:.75rem; padding:1rem 1.25rem; background:var(--card); }
+    .role h3 { margin:0 0 .35rem; font-size:1.05rem; }
+    .role p { margin:.25rem 0 .9rem; color:var(--muted); font-size:.95rem; }
+    code { background:var(--card); padding:.1rem .35rem; border-radius:.3rem; }
+    ol { padding-left:1.25rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>MeshCore for Arduino Nesso N1</h1>
+  <p class="muted">Version 1.19.0 - community build - ESP32-C6 with SX1262 radio</p>
+
+  <div class="card">
+    <strong>Read this first.</strong>
+    <p>
+      <strong>Update mode</strong> (default) writes only the application at <code>0x10000</code> and keeps
+      settings, Wi-Fi credentials and BLE pairing. Use it when the board already runs MeshCore.
+      <strong>Full install</strong> writes a merged image at <code>0x0</code>, overwrites the bootloader
+      and partition table, and erases the NVS (settings and BLE bonds); use it for the first install or
+      to recover a board running stock firmware or Meshtastic.
+    </p>
+    <p class="muted">
+      Unofficial community firmware. Not affiliated with or endorsed by Arduino or the MeshCore project.
+      Use a legal frequency and transmit power for your country.
+    </p>
+  </div>
+
+  <div class="card">
+    <label>
+      <input type="checkbox" id="updateMode" checked>
+      <strong>Update mode</strong> - keep settings and BLE pairing
+    </label>
+    <p class="muted">
+      Uncheck for the first install or recovery. A full install erases the NVS, so you must pair the
+      device again afterwards. On iOS the first BLE pairing may show a timeout; close and reopen the app.
+    </p>
+  </div>
+
+  <h2>Choose a role</h2>
+  <div class="roles">
+    <div class="role">
+      <h3>Companion (Bluetooth)</h3>
+      <p>Personal radio paired with the MeshCore mobile app over BLE. Recommended first install.</p>
+      <esp-web-install-button manifest="manifest-companion-ble-update.json"
+        data-full="manifest-companion-ble.json" data-update="manifest-companion-ble-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="role">
+      <h3>Companion (USB)</h3>
+      <p>Companion over USB CDC, for the web client or a command line client.</p>
+      <esp-web-install-button manifest="manifest-companion-usb-update.json"
+        data-full="manifest-companion-usb.json" data-update="manifest-companion-usb-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="role">
+      <h3>Repeater</h3>
+      <p>Relays mesh traffic. Configure it over USB after flashing.</p>
+      <esp-web-install-button manifest="manifest-repeater-update.json"
+        data-full="manifest-repeater.json" data-update="manifest-repeater-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="role">
+      <h3>Room Server</h3>
+      <p>Stores messages for a group. Configure it over USB after flashing.</p>
+      <esp-web-install-button manifest="manifest-room-server-update.json"
+        data-full="manifest-room-server.json" data-update="manifest-room-server-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="role">
+      <h3>KISS Modem</h3>
+      <p>Serial KISS TNC bridge for packet radio software over USB.</p>
+      <esp-web-install-button manifest="manifest-kiss-modem-update.json"
+        data-full="manifest-kiss-modem.json" data-update="manifest-kiss-modem-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+
+    <div class="role">
+      <h3>Sensor</h3>
+      <p>Remote sensor node with telemetry and alerting.</p>
+      <esp-web-install-button manifest="manifest-sensor-update.json"
+        data-full="manifest-sensor.json" data-update="manifest-sensor-update.json">
+        <span slot="unsupported">Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Open this page over HTTPS to install.</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <h2>Before you install</h2>
+  <ol>
+    <li>Connect the Nesso N1 with a USB-C cable that supports data.</li>
+    <li>Use Chrome or Edge on a computer. Firefox and Safari do not support the Web Serial API.</li>
+    <li>Leave <strong>Update mode</strong> checked to keep settings and pairing, or uncheck it for a first install. Then click a role and select the board serial port (on Linux it is usually <code>/dev/ttyACM0</code>).</li>
+    <li>If the port does not appear, unplug and replug the cable without holding any button, then retry.</li>
+  </ol>
+
+  <h2>Backup and recovery</h2>
+  <p>With esptool installed on the computer you can save the current flash before installing:</p>
+  <p><code>esptool --port /dev/ttyACM0 read_flash 0x0 0x1000000 nesso_full_16MB.bin</code></p>
+  <p class="muted">
+    The backup may contain Wi-Fi credentials and radio keys. Do not publish it.
+    Source code, build instructions and prebuilt images:
+    <a href="https://github.com/chinderdelis/meshcore-arduino-nesso-n1">chinderdelis/meshcore-arduino-nesso-n1</a>.
+  </p>
+</main>
+<script>
+  const updateMode = document.getElementById('updateMode');
+  function applyMode() {
+    document.querySelectorAll('esp-web-install-button').forEach((button) => {
+      button.setAttribute('manifest', updateMode.checked ? button.dataset.update : button.dataset.full);
+    });
+  }
+  updateMode.addEventListener('change', applyMode);
+  applyMode();
+</script>
+</body>
+</html>

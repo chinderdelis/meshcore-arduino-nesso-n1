@@ -22,6 +22,9 @@ AutoDiscoverRTCClock rtc_clock(fallback_clock);
 #ifdef DISPLAY_CLASS
   DISPLAY_CLASS display;
   NessoExpanderButton user_btn(NESSO_KEY1, 1000, true);
+  #ifdef HAS_UI_TASK
+    UITask ui_task(&board, &display);
+  #endif
 #endif
 
 bool radio_init() {

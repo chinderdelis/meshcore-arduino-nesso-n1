@@ -1,0 +1,13 @@
+{
+  "name": "MeshCore Companion USB - Arduino Nesso N1 (update)",
+  "version": "1.19.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        { "path": "firmware/Nesso_N1_companion_radio_usb-app.bin", "offset": 65536 }
+      ]
+    }
+  ]
+}

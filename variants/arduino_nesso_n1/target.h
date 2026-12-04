@@ -15,6 +15,9 @@
 #ifdef DISPLAY_CLASS
   #include "NessoDisplay.h"
   #include "NessoExpander.h"
+  #ifdef HAS_UI_TASK
+    #include <UITask.h>
+  #endif
 #endif
 
 extern NessoN1Board board;
@@ -29,6 +32,9 @@ extern AutoDiscoverRTCClock rtc_clock;
 #ifdef DISPLAY_CLASS
   extern DISPLAY_CLASS display;
   extern NessoExpanderButton user_btn;
+  #ifdef HAS_UI_TASK
+    extern UITask ui_task;
+  #endif
 #endif
 
 bool radio_init();

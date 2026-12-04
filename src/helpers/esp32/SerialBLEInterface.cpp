@@ -10,7 +10,11 @@
 #define CHARACTERISTIC_UUID_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
 
 #define ADVERT_RESTART_DELAY  1000   // millis
-#define AUTH_FAIL_RESTART_DELAY 30000 // millis
+#define AUTH_FAIL_RESTART_DELAY  1000 // millis
+
+#ifndef BLE_RANDOM_ADDRESS_SALT
+#define BLE_RANDOM_ADDRESS_SALT 0
+#endif
 
 void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code) {
   _pin_code = pin_code;
@@ -57,6 +61,22 @@ void SerialBLEInterface::begin(const char* prefix, char* name, uint32_t pin_code
   // Create the BLE Server
   pServer = BLEDevice::createServer();
   pServer->setCallbacks(this);
+
+#ifdef BLE_RANDOM_STATIC_ADDRESS
+  // Advertise with a stable random static address derived from the factory MAC.
+  // Phones key their bond by BLE address, so this lets a board that lost its
+  // NVS bonds (e.g. after a full flash) pair as a new device instead of waiting
+  // for the phone to discard a stale bond for the public address.
+  esp_bd_addr_t rand_addr;
+  esp_efuse_mac_get_default(rand_addr);
+  // esp_bd_addr_t is big-endian here: rand_addr[0] is the most significant
+  // byte and must carry the 0b11 static-random-address type bits.
+  rand_addr[1] ^= BLE_RANDOM_ADDRESS_SALT;
+  rand_addr[0] = (rand_addr[0] & 0x3F) | 0xC0;
+  pServer->getAdvertising()->setDeviceAddress(rand_addr, BLE_ADDR_TYPE_RANDOM);
+  BLE_DEBUG_PRINTLN("BLE static random address: %02X:%02X:%02X:%02X:%02X:%02X",
+    rand_addr[0], rand_addr[1], rand_addr[2], rand_addr[3], rand_addr[4], rand_addr[5]);
+#endif
 
   // Create the BLE Service
   pService = pServer->createService(SERVICE_UUID);
