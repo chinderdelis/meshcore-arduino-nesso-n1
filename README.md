@@ -12,19 +12,21 @@ This repository contains the board definition, the Nesso N1 hardware variant (di
 
 > **Base version:** MeshCore `companion-v1.19.0` / `repeater-v1.19.0` / `room-server-v1.19.0`
 > **Upstream commit:** `a2921870` (2026-12-03)
-> **Firmware version reported by the device:** `v1.19.0`
+> **Port revision:** `v1.19.0-r2` (the device still reports `v1.19.0`, the MeshCore version)
 
 ---
 
 ## Status
 
-This release is **complete** and has been tested on physical Arduino Nesso N1 hardware.
+The BLE companion, USB companion and repeater have been run on physical Arduino Nesso N1 hardware. The room server, KISS modem and sensor roles are built but have not been tested on hardware.
 
 | Feature | Status |
 | --- | --- |
 | LoRa radio (SX1262) RX / TX | Tested |
 | ST7789 240x135 display | Tested |
-| KEY1 / KEY2 buttons | Tested |
+| KEY1 button | Tested on companion and repeater; room server and sensor only built |
+| KEY2 button | Initialised, no MeshCore action |
+| Clock (set and read back) | Tested on USB companion and repeater (`v1.19.0-r2`) |
 | Buzzer | Tested |
 | Battery gauge (BQ27220) | Tested |
 | Charger (AW32001E) | Tested |
@@ -43,7 +45,13 @@ On iOS the **first** BLE pairing can show a red *"cannot retrieve device info"* 
 
 The firmware includes an authentication + CCCD notification gating mitigation, but the forget/reconnect workaround is still the reliable fix if you hit the issue.
 
-The Nesso companion BLE advertises a stable random static address derived from the factory MAC (the name stays `MeshCore-anto`) instead of the public address. This stops phones from retrying a stale bond after the device NVS has been erased. After a full flash, forget the old `MeshCore-anto` entry in the phone Bluetooth settings and in the app before pairing again; app-only updates keep the bond.
+The Nesso companion BLE advertises a stable random static address derived from the factory MAC (the name is `MeshCore-` followed by the node name) instead of the public address. This stops phones from retrying a stale bond after the device NVS has been erased. After a full flash, forget the old `MeshCore-<name>` entry in the phone Bluetooth settings and in the app before pairing again; app-only updates keep the bond.
+
+### Changes in v1.19.0-r2
+
+- **Clock fixed (all roles).** In v1.19.0 the onboard BMI270 IMU was mistaken for a DS3231 clock. The device time was frozen at a wrong date and could not be set. Updating is recommended for everyone.
+- **KEY1 enabled on repeater, room server and sensor.** In v1.19.0 the button code was not compiled into these roles, so the display could not be turned back on after its 20-second timeout.
+- Local build paths are no longer embedded in the binaries.
 
 ---
 
@@ -99,7 +107,7 @@ Buzzer:       GPIO11
 | `Nesso_N1_kiss_modem` | KISS modem | USB CDC | [`firmware/Nesso_N1_kiss_modem/firmware-merged.bin`](firmware/Nesso_N1_kiss_modem/firmware-merged.bin) |
 | `Nesso_N1_sensor` | Sensor node | LoRa | [`firmware/Nesso_N1_sensor/firmware-merged.bin`](firmware/Nesso_N1_sensor/firmware-merged.bin) |
 
-The same binaries are also attached to the **[v1.19.0 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.19.0)** as `<env>-app.bin` (application-only, `0x10000`) and `<env>-merged.bin` (full flash, `0x0`).
+The same binaries are also attached to the **[v1.19.0-r2 release](https://github.com/chinderdelis/meshcore-arduino-nesso-n1/releases/tag/v1.19.0-r2)** as `<env>-app.bin` (application-only, `0x10000`) and `<env>-merged.bin` (full flash, `0x0`).
 
 Each `firmware/<env>/` directory contains:
 
@@ -131,7 +139,7 @@ The self-contained static web flasher exposes the six roles and uses esp-web-too
 
 ### 1. Full flash (first install or recovery)
 
-Use this when the board is running stock firmware, Meshtastic, or any other firmware, or to recover a board. The merged image also contains a blank NVS region, so this erases settings and BLE bonds; you must pair the device again afterwards. Forget the old `MeshCore-anto` entry on the phone before re-pairing.
+Use this when the board is running stock firmware, Meshtastic, or any other firmware, or to recover a board. The merged image also contains a blank NVS region, so this erases settings and BLE bonds; you must pair the device again afterwards. Forget the old `MeshCore-<name>` entry on the phone before re-pairing.
 
 ```bash
 esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
@@ -256,10 +264,11 @@ The Nesso N1 uses the I2C bus for several onboard devices, and some addresses co
 | SHT4x | `0x44` | GPIO expander E1 at `0x44` | Disabled (`-UENV_INCLUDE_SHT4X`) |
 | INA226 | `0x44` | GPIO expander E1 at `0x44` | Disabled (`-UENV_INCLUDE_INA226`) |
 | AHTX0 | `0x38` | Touch controller at `0x38` | Disabled (`-UENV_INCLUDE_AHTX0`) |
+| DS3231 clock | `0x68` | BMI270 IMU at `0x68` | Probe disabled (`-D DISABLE_DS3231_PROBE`, all environments) |
 
 The remaining external sensor drivers are enabled: BME280, BMP280, SHTC3, LPS22HB, INA3221, INA219, INA260, MLX90614, VL53L0X, BME680, and BMP085. GPS is disabled (`ENV_INCLUDE_GPS=0`).
 
-> The onboard BMI270 IMU is not part of MeshCore's environment sensor framework.
+> The onboard BMI270 IMU is not part of MeshCore's environment sensor framework. Because it shares address `0x68` with the DS3231, an external DS3231 clock module cannot be used on this bus.
 
 ---
 
@@ -303,6 +312,8 @@ The rest of the tree is the upstream MeshCore source at `v1.19.0`.
   - Advertising restart delay after an authentication failure reduced to 1 s.
   - Optional `BLE_ERASE_BONDS_ON_BOOT` macro (disabled by default).
 - Disabled SHT4x, INA226, and AHTX0 in the sensor environments to avoid I2C address conflicts.
+- Disabled the DS3231 clock probe, which mistook the onboard BMI270 IMU for a clock.
+- Mapped local build paths out of the binaries (`-ffile-prefix-map`).
 - Added prebuilt application and full-flash binaries under `firmware/`.
 - Removed the upstream GitHub Actions workflows, which target upstream boards and would not build this port.
 
@@ -329,4 +340,4 @@ LoRa regulations vary by country. You are responsible for using a legal frequenc
 
 ## Italiano (breve)
 
-Port non ufficiale di MeshCore v1.19.0 per Arduino Nesso N1. **Flasher web:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/). Usa **Full flash** per la prima installazione o il ripristino; **Update** per aggiornare mantenendo impostazioni e pairing BLE. Dopo un full flash, dimentica il vecchio `MeshCore-anto` dal telefono e riassocialo. Il PIN BLE è `123456`. La frequenza predefinita è 910.525 MHz: verifica che sia legale nel tuo paese.
+Port non ufficiale di MeshCore v1.19.0 per Arduino Nesso N1. **Flasher web:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/). Usa **Full flash** per la prima installazione o il ripristino; **Update** per aggiornare mantenendo impostazioni e pairing BLE. Dopo un full flash, dimentica il vecchio `MeshCore-<nome>` dal telefono e riassocialo. Il PIN BLE è `123456`. La frequenza predefinita è 910.525 MHz: verifica che sia legale nel tuo paese.
