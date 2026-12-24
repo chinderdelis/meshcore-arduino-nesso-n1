@@ -6,7 +6,7 @@ Adds support for the **Arduino Nesso N1**, an ESP32-C6 board with an SX1262
 radio, a 240x135 ST7789 display, PI4IOE5V6408 I2C GPIO expanders, a buzzer, a
 BQ27220 fuel gauge and an AW32001E charger.
 
-Base: `dev` (`332c7379`). The patch in this folder applies cleanly with
+Base: `dev` (`24dd9dcc`, checked on 2026-12-24). The patch in this folder applies cleanly with
 `git apply --check` on both `companion-v1.19.0` (`a2921870`) and `upstream/dev`.
 
 ## Files
@@ -43,6 +43,9 @@ and room-server release workflows build them without changes.
 - The I2C expander at `0x44` conflicts with the default SHT4x and INA226
   addresses, and the touch controller at `0x38` conflicts with AHTX0. Those
   drivers are disabled in the sensor environments.
+- The onboard BMI270 IMU answers at `0x68`, the DS3231 address. The DS3231 probe
+  is disabled (`DISABLE_DS3231_PROBE`); otherwise the clock is frozen and cannot
+  be set (verified on hardware).
 - Default radio settings: 910.525 MHz, BW 62.5 kHz, SF7, CR5, 22 dBm. Users
   must set a legal frequency for their country.
 
@@ -58,6 +61,11 @@ preferred.
 - Merged images build with `pio run -e <env> -t mergebin`.
 - Flashed the companion BLE merged image at `0x0` on a physical Nesso N1.
 - Verified BLE advertising (`MeshCore-<name>`) after boot.
+- Set and read back the clock on the USB companion.
+- Verified on the repeater that KEY1 turns the display back on.
+- Room server, KISS modem and sensor are built but not tested on hardware.
+- The builds above are based on `companion-v1.19.0`; a build on `dev` is still to
+  be done.
 - Known iOS quirk: the first pairing may show *"fail to restore nodes"*; closing
   and reopening the app, or forgetting the old pairing in iOS Bluetooth
   settings, resolves it.
