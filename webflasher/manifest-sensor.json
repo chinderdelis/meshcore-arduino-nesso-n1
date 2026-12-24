@@ -1,6 +1,6 @@
 {
   "name": "MeshCore Sensor - Arduino Nesso N1",
-  "version": "1.19.0",
+  "version": "1.19.0-r2",
   "new_install_prompt_erase": true,
   "builds": [
     {
