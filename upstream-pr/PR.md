@@ -64,8 +64,9 @@ preferred.
 - Set and read back the clock on the USB companion.
 - Verified on the repeater that KEY1 turns the display back on.
 - Room server, KISS modem and sensor are built but not tested on hardware.
-- The builds above are based on `companion-v1.19.0`; a build on `dev` is still to
-  be done.
+- The hardware tests above used builds based on `companion-v1.19.0`.
+- All six environments also build on `dev` (`24dd9dcc`) with this patch applied.
+  The `dev` builds have not been tested on hardware yet.
 - Known iOS quirk: the first pairing may show *"fail to restore nodes"*; closing
   and reopening the app, or forgetting the old pairing in iOS Bluetooth
   settings, resolves it.
