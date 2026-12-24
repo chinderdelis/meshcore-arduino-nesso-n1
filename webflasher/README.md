@@ -7,7 +7,8 @@ Static browser installer for the community MeshCore port of the Arduino Nesso N1
 
 - Lists six firmware roles: Companion BLE, Companion USB, Repeater, Room Server,
   KISS Modem and Sensor.
-- **Update mode** (default) writes only the application at `0x10000` and keeps
+- The user must choose a mode before the install buttons appear; none is preselected.
+- **Update mode** writes only the application at `0x10000` and keeps
   settings, Wi-Fi credentials and BLE pairing.
 - **Full install** writes the merged image at `0x0` and erases NVS (settings and
   BLE bonds).
@@ -25,7 +26,7 @@ Static browser installer for the community MeshCore port of the Arduino Nesso N1
 ## Files
 
 ```text
-index.html                            installer page, update/full toggle
+index.html                            installer page, full/update choice
 manifest-<role>.json                  full install, merged image at 0x0
 manifest-<role>-update.json           update, app image at 0x10000
 firmware/<env>-merged.bin             full install images
@@ -74,7 +75,8 @@ that way.
 
 Installer statico per il port community di MeshCore sull'Arduino Nesso N1
 (ESP32-C6 + SX1262). Offre sei ruoli (Companion BLE, Companion USB, Repeater,
-Room Server, KISS Modem, Sensor) e due modalita: **aggiornamento** (predefinita)
+Room Server, KISS Modem, Sensor) e due modalita, da scegliere
+esplicitamente: **aggiornamento**
 scrive solo l'applicazione a `0x10000` e conserva impostazioni e accoppiamento
 BLE; **installazione completa** scrive l'immagine merged a `0x0` e cancella la
 NVS. Non richiede backend: si pubblica su Cloudflare Pages con
