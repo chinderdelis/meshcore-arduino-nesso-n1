@@ -8,7 +8,7 @@ This repository contains the board definition, the Nesso N1 hardware variant (di
 
 > **Flash the firmware in your browser:** **[https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/)**
 >
-> No installation required. Use **Full flash** for a first install or recovery, and **Update** to keep settings and BLE pairing.
+> No installation required. Use **Full install** for a first install or recovery, and **Update mode** to keep settings and BLE pairing.
 
 > **Base version:** MeshCore `companion-v1.19.0` / `repeater-v1.19.0` / `room-server-v1.19.0`
 > **Upstream commit:** `a2921870` (2026-12-03)
@@ -164,7 +164,7 @@ esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 \
 
 The web flasher's **Update mode** uses this same offset. Keeping the BLE bond also avoids the iOS first-pairing timeout on every update.
 
-> **Web flasher:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/) — choose **Full flash** for a first install or recovery, and **Update** for app-only updates that keep settings and the BLE bond.
+> **Web flasher:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/) — choose **Full install** for a first install or recovery, and **Update mode** for app-only updates that keep settings and the BLE bond.
 
 ### Serial port / download mode quirk
 
@@ -340,4 +340,4 @@ LoRa regulations vary by country. You are responsible for using a legal frequenc
 
 ## Italiano (breve)
 
-Port non ufficiale di MeshCore v1.19.0 per Arduino Nesso N1. **Flasher web:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/). Usa **Full flash** per la prima installazione o il ripristino; **Update** per aggiornare mantenendo impostazioni e pairing BLE. Dopo un full flash, dimentica il vecchio `MeshCore-<nome>` dal telefono e riassocialo. Il PIN BLE è `123456`. La frequenza predefinita è 910.525 MHz: verifica che sia legale nel tuo paese.
+Port non ufficiale di MeshCore v1.19.0 per Arduino Nesso N1. **Flasher web:** [https://nesso-meshcore-flasher.pages.dev/](https://nesso-meshcore-flasher.pages.dev/). Usa **Full install** per la prima installazione o il ripristino; **Update mode** per aggiornare mantenendo impostazioni e pairing BLE. Dopo un full flash, dimentica il vecchio `MeshCore-<nome>` dal telefono e riassocialo. Il PIN BLE è `123456`. La frequenza predefinita è 910.525 MHz: verifica che sia legale nel tuo paese.
