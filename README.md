@@ -324,7 +324,7 @@ The rest of the tree is the upstream MeshCore source at `v1.19.0`.
 - **MeshCore** by Scott Powell / [rippleradios.com](https://rippleradios.com) and contributors — MIT License.
 - **Arduino Nesso N1** hardware by [Arduino](https://www.arduino.cc) / M5Stack.
 - **LovyanGFX**, **RadioLib**, and the upstream MeshCore dependencies.
-- Nesso N1 port by [chinderdelis](https://github.com/chinderdelis).
+- Nesso N1 port by [Antonino Albanese (chinderdelis)](https://github.com/chinderdelis).
 
 This is an unofficial community port. It is not affiliated with or endorsed by Arduino or the MeshCore project.
 
