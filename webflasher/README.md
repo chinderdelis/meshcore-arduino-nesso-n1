@@ -9,7 +9,9 @@ Static browser installer for the community MeshCore port of the Arduino Nesso N1
   KISS Modem and Sensor.
 - The user must choose a mode before the install buttons appear; none is preselected.
 - **Update mode** writes only the application at `0x10000` and keeps
-  settings, Wi-Fi credentials and BLE pairing.
+  settings, Wi-Fi credentials and BLE pairing. Leave **Erase device** unticked
+  when asked. The update manifests must keep `new_install_prompt_erase: true`:
+  with `false`, ESP Web Tools erases the whole flash before writing.
 - **Full install** writes the merged image at `0x0` and erases NVS (settings and
   BLE bonds).
 - Flashes through the browser Web Serial API using

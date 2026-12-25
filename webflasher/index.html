@@ -35,6 +35,8 @@
     <p>
       <strong>Update mode</strong> writes only the application at <code>0x10000</code> and keeps
       settings, Wi-Fi credentials and BLE pairing. Use it when the board already runs MeshCore.
+      The installer asks whether to erase the device: <strong>leave <em>Erase device</em> unticked</strong>,
+      otherwise the whole flash is wiped and the board will not boot until you run a Full install.
       <strong>Full install</strong> writes a merged image at <code>0x0</code>, overwrites the bootloader
       and partition table, and erases the NVS (settings and BLE bonds); use it for the first install or
       to recover a board running stock firmware or Meshtastic.
@@ -60,7 +62,7 @@
         <input type="radio" name="mode" value="update">
         <strong>Update mode</strong> - MeshCore for the Nesso N1 is already installed
       </label><br>
-      <span class="muted">Keeps settings and BLE pairing. Do not use it over other firmware: the board may not boot.</span>
+      <span class="muted">Keeps settings and BLE pairing if <em>Erase device</em> stays unticked. Do not use it over other firmware: the board may not boot.</span>
     </p>
     <p class="muted">On iOS the first BLE pairing may show a timeout; close and reopen the app.</p>
   </fieldset>
